@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diandian (Dean) Zuo — ML Systems, Diagnostic Auditing &amp; Software Engineering</title>
+  <meta name="description" content="Academic homepage of Diandian (Dean) Zuo (SMBU ECE). Counterfactual diagnostics for sequential agents, selective calibration in spatial biology, and verifiable ML software systems." />
+  <meta property="og:title" content="Diandian (Dean) Zuo — ML Systems &amp; Diagnostic Auditing" />
+  <meta property="og:description" content="I audit why machine learning benchmarks and autonomous agents fail silently, and build counterfactual diagnostics, calibration layers, and verified software systems." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://swiftiejerry.github.io/" />
+  <link rel="canonical" href="https://swiftiejerry.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('dz-theme');
+        if (saved === 'dark' || (!saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Diandian Zuo Home">
+        <span class="brand-mark" aria-hidden="true">DZ</span>
+        <span>Diandian Zuo</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#research">Research</a>
+        <a href="#systems">Systems</a>
+        <a href="#experience">Experience</a>
+        <a href="#archive">Archive</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-sm" href="cv/Diandian_Zuo_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn btn-sm" href="https://github.com/swiftiejerry" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark mode" title="Toggle theme (T)">
+          <span id="theme-icon" aria-hidden="true">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">B.Eng. Candidate · Electronics &amp; Computer Engineering · SMBU (2023–2027)</div>
+          <h1 class="hero-title">Diandian <span>(Dean)</span> Zuo</h1>
+          <p class="hero-thesis">
+            I audit why machine learning benchmarks and autonomous agents fail silently, and build <em>counterfactual diagnostics, calibration layers, and verified software systems</em> that know when to abstain.
+          </p>
+          <div class="cta-strip">
+            <a class="btn btn-primary" href="cv/Diandian_Zuo_CV.pdf" target="_blank" rel="noopener">Curriculum Vitae (PDF)</a>
+            <a class="btn" href="https://github.com/swiftiejerry" target="_blank" rel="noopener">GitHub</a>
+            <a class="btn" href="https://orcid.org/0009-0008-7240-5791" target="_blank" rel="noopener">ORCID</a>
+            <button id="copy-email-btn" class="btn" type="button" data-email="zdiandiansmbu@163.com">Copy Email</button>
+          </div>
+          <div class="proof-strip" aria-label="Verification Metrics">
+            <div class="proof-item">
+              <div class="proof-num">1</div>
+              <div class="proof-label">Peer-Reviewed Paper (ICCSM 2025 · SCITEPRESS)</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-num">4</div>
+              <div class="proof-label">Working Papers (Public Repos + Zenodo DOIs)</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-num">62 + 12</div>
+              <div class="proof-label">Verification Tests (Contract &amp; Zero-Skip Gates)</div>
+            </div>
+            <div class="proof-item">
+              <div class="proof-num">90–98</div>
+              <div class="proof-label">Upper-Division CS/AI Core (NLP 98 · DM 97 · SE 94)</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="index-card" aria-label="Verification Index">
+          <div class="index-card-head">
+            <span class="index-card-title">Verification Index</span>
+            <span class="index-status-dot">Code &amp; DOIs Live</span>
+          </div>
+          <div class="index-group-label">Sequential Decision Agents</div>
+          <ul class="index-list">
+            <li>
+              <a class="index-row" href="#paper-w1">
+                <span class="index-row-left"><span class="index-code">W1</span><span class="index-name">BabyAI Counterfactual Attribution</span></span>
+                <span class="index-meta">7,000 eps · 62 tests</span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#paper-w2">
+                <span class="index-row-left"><span class="index-code">W2</span><span class="index-name">Associative Memory Audit</span></span>
+                <span class="index-meta">72 runs · Holm p=.047</span>
+              </a>
+            </li>
+          </ul>
+          <div class="index-group-label">Spatial Biology &amp; Bandits</div>
+          <ul class="index-list">
+            <li>
+              <a class="index-row" href="#paper-w3">
+                <span class="index-row-left"><span class="index-code">W3</span><span class="index-name">Selective Spatial Editing</span></span>
+                <span class="index-meta">31 donors · 11,888 spots</span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#paper-w4">
+                <span class="index-row-left"><span class="index-code">W4</span><span class="index-name">Rare-Domain Construct Audit</span></span>
+                <span class="index-meta">42,525 merges · 100% edges</span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#paper-c1">
+                <span class="index-row-left"><span class="index-code">C1</span><span class="index-name">MAB Horizon Benchmarks (CMU)</span></span>
+                <span class="index-meta">ICCSM 2025 · 500k</span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#paper-r">
+                <span class="index-row-left"><span class="index-code">R</span><span class="index-name">Adaptive Graph Multi-Omics</span></span>
+                <span class="index-meta">137,051 spots · 12.7m</span>
+              </a>
+            </li>
+          </ul>
+          <div class="index-group-label">Verified Systems</div>
+          <ul class="index-list">
+            <li>
+              <a class="index-row" href="#sys-lattice">
+                <span class="index-row-left"><span class="index-code">S1</span><span class="index-name">Lattice Global Agent Layer</span></span>
+                <span class="index-meta">26 routes · 12 suites</span>
+              </a>
+            </li>
+            <li>
+              <a class="index-row" href="#sys-schedule">
+                <span class="index-row-left"><span class="index-code">S2</span><span class="index-name">SMBU-Schedule-Sync</span></span>
+                <span class="index-meta">300/300 OK · 106.6/s</span>
+              </a>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: Research & Working Papers -->
+    <section id="research" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">01 · Empirical Diagnostics &amp; Publications</div>
+            <h2 class="section-title">Research &amp; Working Papers</h2>
+            <p class="section-sub">Every working paper is backed by a public GitHub repository, reproducible scripts, and a registered Zenodo software Concept DOI.</p>
+          </div>
+          <div class="filter-bar" role="tablist" aria-label="Filter research items">
+            <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
+            <button class="filter-btn" type="button" data-filter="agents">Sequential Agents (2)</button>
+            <button class="filter-btn" type="button" data-filter="spatial">Spatial Biology &amp; Graphs (3)</button>
+            <button class="filter-btn" type="button" data-filter="bandits">Online Decision-Making (1)</button>
+          </div>
+        </div>
+
+        <div class="research-stack">
+          <!-- W1: BabyAI -->
+          <article id="paper-w1" class="paper-card" data-category="agents">
+            <div class="paper-card-grid">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">W1</span>
+                  <span class="badge badge-working">Working Paper · 2026</span>
+                  <span class="badge badge-track">Sequential Agents · Sole Author</span>
+                </div>
+                <h3 class="paper-title">Disentangling Explicit Progress Ledgers from Recurrent Hidden-State Restoration under Controlled Faults</h3>
+                <div class="paper-meta">Counterfactual State Attribution in BabyAI ThreeStageOpenDoors</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Problem:</strong>When a multi-step agent recovers from a mid-episode state miswrite, joint recovery repairs both external symbolic ledgers and internal recurrent states, masking causal credit.</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Across 7,000 paired episodes per completed controller (1,000 forced-Toggle opportunities each), explicit ledger repair restored +76.6 to +86.9 pp completion, whereas incremental single-step hidden-state restoration gave no replicated gain (-4.8 to -0.3 pp) and sustained post-fault zeroing (T*=0) outperformed joint recovery by +4.0 to +13.6 pp.</div>
+                  <div class="fact-line"><strong>Verification:</strong>Positive-control color-cue double dissociation (29.2%–40.4% single vs. 98.4%–99.0% joint), 4-door portability (+65.6 to +81.6 pp), 62 repository contract tests, and explicit exclusion of budget-halted C2 (428/1,000) and C0 (0).</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">7,000 eps / ctrl</span>
+                  <span class="metric-pill">Ledger +76.6–86.9 pp</span>
+                  <span class="metric-pill">Hidden -4.8 to -0.3 pp</span>
+                  <span class="metric-pill">62 Contract Tests</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/swiftiejerry/babyai-ledger-vs-hidden" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn btn-sm" href="https://doi.org/10.5281/zenodo.24745588" target="_blank" rel="noopener">Software DOI</a>
+                  <button class="btn btn-sm bibtex-btn" type="button" data-bib="w1">Copy BibTeX</button>
+                  <span class="muted-pill">Manuscript via CV link / on request</span>
+                </div>
+              </div>
+
+              <div class="figure-panel" data-fig-group="w1">
+                <div class="figure-tabs">
+                  <div class="figure-tab-group">
+                    <button class="fig-tab active" type="button" data-src="assets/figures/babyai_fig1.webp" data-caption="Figure 1 — Controlled isolation carrier, dual-state forward anatomy, and 7-arm paired continuation protocol (n = 1,000 opportunities/controller).">Fig. 1 · Protocol</button>
+                    <button class="fig-tab" type="button" data-src="assets/figures/babyai_fig2.webp" data-caption="Figure 2 — Paired McNemar outcome composition and exact Clopper–Pearson bounds across controllers C1, C3, and C4.">Fig. 2 · Contrasts</button>
+                  </div>
+                  <button class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div class="figure-frame" role="button" tabindex="0" aria-label="Expand BabyAI figure">
+                  <img src="assets/figures/babyai_fig1.webp" alt="BabyAI 7-arm counterfactual isolation protocol diagram" loading="eager" />
+                </div>
+                <div class="figure-caption">Figure 1 — Controlled isolation carrier, dual-state forward anatomy, and 7-arm paired continuation protocol (n = 1,000 opportunities/controller).</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- W3: Spatial Edit Audit -->
+          <article id="paper-w3" class="paper-card" data-category="spatial">
+            <div class="paper-card-grid">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">W3</span>
+                  <span class="badge badge-working">Working Paper · 2026</span>
+                  <span class="badge badge-track">Spatial Biology · Sole Author</span>
+                </div>
+                <h3 class="paper-title">Controlled Simulation Exposes Budget Coupling, Null-Calibration Fragility, and Reference-Consistency Artifacts in Selective Spatial Multi-Omics Editing</h3>
+                <div class="paper-meta">31-Donor Held-Out Validation &amp; 4-Section Spatial Audit Suite</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Problem:</strong>Held-out validation across 31 unseen human donors (593 tiles) yielded 0 safe rescues and 11 harmful switches for our router, while GraphST, BANKSY, and SpatialPCA each returned 0 safe and 31 harmful switches.</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Across 4 public sections (11,888 spots; RNA+ADT and RNA+ATAC), conjunctive scoring dropped from 73.44% to 20.00% recall under asymmetric shifts, budget matching manufactured 81/320 zero-budget ties (44/81 latent hits), and static-label circularity drove 71/74 boundary rejections.</div>
+                  <div class="fact-line"><strong>Verification:</strong>Within-section split-conformal calibration lowered pooled null acceptance from 27.08% (43.3% uncalibrated M0) to 7.92% (19/240), exposing 5%-target violations (10/60 on B4) from finite-sample variance and cross-modality correlation.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">31 Donors (0 Safe)</span>
+                  <span class="metric-pill">11,888 Spots / 593 Tiles</span>
+                  <span class="metric-pill">Null 27.08% → 7.92%</span>
+                  <span class="metric-pill">71/74 Circular Rejects</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/swiftiejerry/spatial-edit-audit" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn btn-sm" href="https://doi.org/10.5281/zenodo.24389147" target="_blank" rel="noopener">Software DOI</a>
+                  <button class="btn btn-sm bibtex-btn" type="button" data-bib="w3">Copy BibTeX</button>
+                  <span class="muted-pill">Manuscript via CV link / on request</span>
+                </div>
+              </div>
+
+              <div class="figure-panel" data-fig-group="w3">
+                <div class="figure-tabs">
+                  <div class="figure-tab-group">
+                    <button class="fig-tab active" type="button" data-src="assets/figures/spatial_edit_fig2.webp" data-caption="Figure 2 — Asymmetric recall collapse, joint eP–eQ score space, and spatial tile selection contrasting Mean vs. Min rules.">Fig. 1 · Score Space</button>
+                    <button class="fig-tab" type="button" data-src="assets/figures/spatial_edit_fig1.webp" data-caption="Figure 1 — Simulation strata (B1–B4), 1,636 injection cases, three evaluator arms, and four-level statistical hierarchy.">Fig. 2 · Design</button>
+                  </div>
+                  <button class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div class="figure-frame" role="button" tabindex="0" aria-label="Expand Spatial Edit Audit figure">
+                  <img src="assets/figures/spatial_edit_fig2.webp" alt="Spatial multi-omics simulation score space and tile capture maps" loading="lazy" />
+                </div>
+                <div class="figure-caption">Figure 2 — Asymmetric recall collapse, joint eP–eQ score space, and spatial tile selection contrasting Mean vs. Min rules.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- W4: Spatial Domain Audit -->
+          <article id="paper-w4" class="paper-card" data-category="spatial">
+            <div class="paper-card-grid">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">W4</span>
+                  <span class="badge badge-working">Working Paper · 2026</span>
+                  <span class="badge badge-track">Spatial Clustering · Sole Author</span>
+                </div>
+                <h3 class="paper-title">Before Comparing Spatial Clustering Models: A Construct-Validity Audit for Rare-Domain Evaluation</h3>
+                <div class="paper-meta">Human Lymph-Node Visium A1 (3,484 Spots, 18,085 Genes)</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Problem:</strong>Rare-domain F1 remained zero both with and without spatial edges across 6 runs (2 arms × 3 seeds), even as predictions copied the frozen Leiden target at ARI 0.9948–1.0000 (0–7 spots moved).</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>No cluster in the frozen reference met the 5% rarity cutoff, locking rare-F1 to zero despite a 1.00 attainable ceiling across 42,525 five-group merges. Uniform mini-batching also severed over 99% of directed k=10 edges (0.78% retained vs. 69.4% median bisection).</div>
+                  <div class="fact-line"><strong>Verification:</strong>Adding a 1-hop halo restored 100% of directed edges, while retrained topology controls (ΔARI = -0.1177 observed; -0.1241 coordinate-permuted vs. -0.0192 degree-rewired) traced HGTConv's drop to local k-NN triangle clustering.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">ARI 0.9948–1.0000 / 0 F1</span>
+                  <span class="metric-pill">42,525 Merges</span>
+                  <span class="metric-pill">0.78% → 100% Edges</span>
+                  <span class="metric-pill">ΔARI -0.1177 vs -0.0192</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/swiftiejerry/spatial-domain-audit" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn btn-sm" href="https://doi.org/10.5281/zenodo.24745584" target="_blank" rel="noopener">Software DOI</a>
+                  <button class="btn btn-sm bibtex-btn" type="button" data-bib="w4">Copy BibTeX</button>
+                  <span class="muted-pill">Manuscript via CV link / on request</span>
+                </div>
+              </div>
+
+              <div class="figure-panel" data-fig-group="w4">
+                <div class="figure-tabs">
+                  <div class="figure-tab-group">
+                    <button class="fig-tab active" type="button" data-src="assets/figures/spatial_domain_fig5.webp" data-caption="Figure 5 — Uniform batching (0.78%) vs. spatial median bisection (69.4%) vs. 1-hop halo restoring 100% usable spatial edges.">Fig. 1 · Edge Retention</button>
+                    <button class="fig-tab" type="button" data-src="assets/figures/spatial_domain_fig1.webp" data-caption="Figure 1 — Ground-truth Visium A1 tissue domains showing the 5 rare domains covering 280 of 3,484 spots (8.0%).">Fig. 2 · Rare Domains</button>
+                  </div>
+                  <button class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div class="figure-frame" role="button" tabindex="0" aria-label="Expand Spatial Domain Audit figure">
+                  <img src="assets/figures/spatial_domain_fig5.webp" alt="Spatial batching edge retention comparison plot" loading="lazy" />
+                </div>
+                <div class="figure-caption">Figure 5 — Uniform batching (0.78%) vs. spatial median bisection (69.4%) vs. 1-hop halo restoring 100% usable spatial edges.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- W2: AHM -->
+          <article id="paper-w2" class="paper-card" data-category="agents">
+            <div class="paper-card-grid">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">W2</span>
+                  <span class="badge badge-working">Working Paper · 2026</span>
+                  <span class="badge badge-track">RL &amp; Memory Agents · Sole Author</span>
+                </div>
+                <h3 class="paper-title">Disentangling Coupling, Dosage, and Evaluation Artifacts in Hierarchical Associative Memory for Spatial Navigation</h3>
+                <div class="paper-meta">Four-Stage Diagnostic Audit Across GridWorld, MiniHack &amp; GRU-DRQN</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Problem:</strong>Enabling hierarchical associative memory caused a 35.6 pp open-grid collapse (0.728 → 0.371; Wilcoxon p=0.0078, Holm p=0.031) while aggregate scores on other tasks appeared flat or neutral.</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Step-level tracing uncovered spatial cancellation hidden behind neutral averages: overrides harmed near goals (-0.309) yet denoised far detours (+0.670). Near-goal gating stood as the sole verified gain among six audited fixes (Holm p=0.047 per architecture).</div>
+                  <div class="fact-line"><strong>Verification:</strong>Across 72 neural obstacle-maze runs, GRU-DRQN hard gating reduced 80-step success (Δ=-0.135; 20-step H20 stayed null), and closed-loop testing exposed a Manhattan-distance proxy failure triggering 13,462 wall-collision overrides.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">-35.6 pp (p=0.0078)</span>
+                  <span class="metric-pill">Near -0.309 vs Far +0.670</span>
+                  <span class="metric-pill">72 Runs (Holm p=0.047)</span>
+                  <span class="metric-pill">13,462 Wall Overrides</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/swiftiejerry/AHM-CCF-2026-public" target="_blank" rel="noopener">GitHub</a>
+                  <a class="btn btn-sm" href="https://doi.org/10.5281/zenodo.24745586" target="_blank" rel="noopener">Software DOI</a>
+                  <button class="btn btn-sm bibtex-btn" type="button" data-bib="w2">Copy BibTeX</button>
+                  <span class="muted-pill">Manuscript via CV link / on request</span>
+                </div>
+              </div>
+
+              <div class="figure-panel" data-fig-group="w2">
+                <div class="figure-tabs">
+                  <div class="figure-tab-group">
+                    <button class="fig-tab active" type="button" data-src="assets/figures/ahm_fig1.webp" data-caption="Figure 1 — Three-tier associative memory arbitration loop and four-stage diagnostic audit pipeline.">Fig. 1 · Framework</button>
+                    <button class="fig-tab" type="button" data-src="assets/figures/ahm_fig3.webp" data-caption="Figure 3 — MGAR-matched vs. per-step override-rate-matched causal controls validating near-goal gating.">Fig. 2 · Controls</button>
+                  </div>
+                  <button class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div class="figure-frame" role="button" tabindex="0" aria-label="Expand Associative Memory Audit figure">
+                  <img src="assets/figures/ahm_fig1.webp" alt="Hierarchical associative memory four-stage audit pipeline" loading="lazy" />
+                </div>
+                <div class="figure-caption">Figure 1 — Three-tier associative memory arbitration loop and four-stage diagnostic audit pipeline.</div>
+              </div>
+            </div>
+          </article>
+
+          <!-- C1: ICCSM 2025 -->
+          <article id="paper-c1" class="paper-card" data-category="bandits">
+            <div class="paper-card-grid single-col">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">C1</span>
+                  <span class="badge badge-published">Published · ICCSM 2025 · SCITEPRESS</span>
+                  <span class="badge badge-track">Online Decision-Making · Sole Author</span>
+                </div>
+                <h3 class="paper-title">Optimizing Exploration-Exploitation Balance in Multi-Armed Bandit Algorithms for Enhanced Decision-Making</h3>
+                <div class="paper-meta">Proceedings of the 3rd International Conference on Computer Science and Mechatronics (ICCSM 2025), pp. 592–599 · Remote Research Advised by Prof. Osman Yağan, Carnegie Mellon University</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Scope &amp; Benchmark:</strong>Quantified exploration-exploitation trade-offs across ETC, UCB, and Thompson Sampling (TS) on MovieLens reward matrices across horizons scaling from 500 to 500,000 rounds.</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Thompson Sampling achieved the lowest cumulative regret and tightest cross-trial variance across every horizon; UCB incurred higher early exploration cost before stabilizing logarithmically; ETC degraded linearly when fixed exploration undersampled complex distributions, pointing to adaptive exploration as future work.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">MovieLens up to 500,000 Rounds</span>
+                  <span class="metric-pill">ETC vs. UCB vs. Thompson Sampling</span>
+                  <span class="metric-pill">ISBN 978-989-758-786-3</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://doi.org/10.5220/0014354100004918" target="_blank" rel="noopener">Published Paper DOI</a>
+                  <button class="btn btn-sm bibtex-btn" type="button" data-bib="c1">Copy BibTeX</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- R: Spatial Multi-Omics w/ Prof. Le Ouyang -->
+          <article id="paper-r" class="paper-card" data-category="spatial">
+            <div class="paper-card-grid single-col">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">R</span>
+                  <span class="badge badge-track">Research · Jan 2026 – Present</span>
+                  <span class="badge badge-track">Advised by Prof. Le Ouyang, SMBU</span>
+                </div>
+                <h3 class="paper-title">Adaptive Graph Representation Learning for Spatial Multi-Omics Data</h3>
+                <div class="paper-meta">Scalable Sparse Graphs, Cross-Modal Gating &amp; Negative-Transfer Diagnostics</div>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Scale &amp; Architecture:</strong>Built density-adaptive neighborhood graphs via local variance scaling and sparse NNDescent k-NN across 5 spatial datasets (Lymph Node, Tonsil, MISAR-E15.5/E18.5, CRC Visium HD; &gt;30× scale span).</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Scaled full training to 137,051 CRC Visium HD spots in 12.7 min (8.29 GB RAM, 7.57 GB GPU) vs. STAGATE (42.8 min, 16.77 GB RAM), bypassing vanilla dense GraphST's ~140 GiB OOM while benchmarking a 15.9 min sparse-GraphST control. Cell-gated RNA-ATAC fusion diagnosed E15.5/E18.5 negative transfer (ARI 0.375/0.323 → 0.445/0.408) and rare-region over-smoothing across 40 sub-regions.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">137,051 Spots in 12.7 min</span>
+                  <span class="metric-pill">8.29 GB RAM / 7.57 GB GPU</span>
+                  <span class="metric-pill">Cell-Gated 0.375→0.445</span>
+                  <span class="metric-pill">40 Sub-Regions Audited</span>
+                </div>
+                <div class="paper-actions">
+                  <span class="muted-pill">Private Research Workspace · Corroborated by Prof. Le Ouyang</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Selected Systems & Engineering -->
+    <section id="systems" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">02 · Production &amp; Architecture</div>
+            <h2 class="section-title">Selected Systems &amp; Engineering</h2>
+            <p class="section-sub">Interactive walkthroughs of verified engineering systems built with strict boundary contracts, privacy invariants, and automated test gates.</p>
+          </div>
+        </div>
+
+        <div class="systems-grid">
+          <!-- Flagship 1: Lattice -->
+          <article id="sys-lattice" class="system-card">
+            <div class="system-top">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">S1</span>
+                  <span class="badge badge-published">Nov 2026 – Present</span>
+                  <span class="badge badge-track">Advisor: Prof. Ping Cai, SMBU · Private Repo</span>
+                </div>
+                <h3 class="system-title">Lattice — Global Assistant &amp; Cross-Module Integration Layer</h3>
+                <p style="font-size: 14.5px; color: var(--ink-secondary); margin: 8px 0 12px;">
+                  Led the global agent architecture and cross-module integration for a 3-person Innovative Practice learning platform (Next.js, TypeScript, PostgreSQL, Drizzle, AI SDK), converting natural-language student and teacher requests into verified queries and typed navigation across an app shell and interactive lesson canvas.
+                </p>
+                <div class="metrics-row">
+                  <span class="metric-pill">26 Typed Routes</span>
+                  <span class="metric-pill">0.18 Trigram Rescue</span>
+                  <span class="metric-pill">12 Vitest Suites</span>
+                  <span class="metric-pill">Zero-Skip Oracle</span>
+                </div>
+
+                <div class="arch-box">
+                  <div class="arch-head">
+                    <span class="arch-label">Interactive Architecture Inspector · Click a Stage</span>
+                  </div>
+                  <div class="arch-nodes" role="tablist" aria-label="Lattice architecture stages">
+                    <button class="arch-node active" type="button" data-stage="0">
+                      <span class="arch-step">01</span>
+                      <span class="arch-node-title">NDJSON Stream</span>
+                    </button>
+                    <button class="arch-node" type="button" data-stage="1">
+                      <span class="arch-step">02</span>
+                      <span class="arch-node-title">26-Route Map</span>
+                    </button>
+                    <button class="arch-node" type="button" data-stage="2">
+                      <span class="arch-step">03</span>
+                      <span class="arch-node-title">Tiered Resolver</span>
+                    </button>
+                    <button class="arch-node" type="button" data-stage="3">
+                      <span class="arch-step">04</span>
+                      <span class="arch-node-title">DB Guard</span>
+                    </button>
+                    <button class="arch-node" type="button" data-stage="4">
+                      <span class="arch-step">05</span>
+                      <span class="arch-node-title">Gates &amp; Oracle</span>
+                    </button>
+                  </div>
+                  <div class="arch-inspector" aria-live="polite">
+                    <div class="arch-inspector-top">
+                      <span id="arch-title" class="arch-inspector-title">1. Streaming Global Assistant &amp; Context Isolation</span>
+                      <code id="arch-file" class="arch-file">src/app/api/agent/stream/route.ts</code>
+                    </div>
+                    <p id="arch-desc" class="arch-inspector-desc">
+                      Emits typed NDJSON events (step, tool-call, tool-result, text, done) while isolating chat history by profile + space and treating replayed turns as untrusted context bounded by budget trimming.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="figure-tabs" style="margin-bottom: 8px;">
+                  <span class="arch-label">Interactive Lesson Canvas &amp; Docked Assistant</span>
+                  <button id="zoom-lattice-btn" class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div id="lattice-preview-frame" class="system-preview-frame" role="button" tabindex="0" aria-label="Expand Lattice canvas screenshot">
+                  <img src="assets/figures/lattice_canvas.webp" alt="Lattice interactive lesson canvas and assistant interface" loading="lazy" />
+                </div>
+                <p class="figure-caption" style="margin-top: 8px;">
+                  Lattice interactive lesson canvas preserving session-persisted drawer state and single-instance rendering across shell-to-canvas navigation transitions.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 2: SMBU-Schedule-Sync -->
+          <article id="sys-schedule" class="system-card">
+            <div class="system-top">
+              <div>
+                <div class="badge-row">
+                  <span class="badge badge-id">S2</span>
+                  <span class="badge badge-published">Sep 2026 – Present · Open Source</span>
+                  <span class="badge badge-track">FastAPI · React · Docker · CAS</span>
+                </div>
+                <h3 class="system-title">SMBU-Schedule-Sync — Trilingual Campus Timetable Sync Service</h3>
+                <p style="font-size: 14.5px; color: var(--ink-secondary); margin: 8px 0 12px;">
+                  Built a Dockerized FastAPI + React calendar service integrating campus CAS encrypted authentication and academic REST APIs to export RFC 5545 .ics calendars across iOS, Android, and desktop with off-campus WebVPN access.
+                </p>
+                <div class="paper-facts">
+                  <div class="fact-line"><strong>Privacy by Design:</strong>Credentials exist strictly inside single-request memory with zero server-side database persistence.</div>
+                  <div class="fact-line"><strong>Load &amp; Rate Control:</strong>Engineered global upstream concurrency gating and per-IP/per-student sliding windows; Locust testing against a local mock upstream passed 300/300 concurrent requests at 106.6 req/s with zero 5xx errors and graceful HTTP 429 throttling.</div>
+                </div>
+                <div class="metrics-row">
+                  <span class="metric-pill">300/300 OK</span>
+                  <span class="metric-pill">106.6 req/s</span>
+                  <span class="metric-pill">0 5xx Errors</span>
+                  <span class="metric-pill">Memory-Only Auth</span>
+                  <span class="metric-pill">ZH / EN / RU</span>
+                </div>
+                <div class="paper-actions">
+                  <a class="btn btn-sm btn-primary" href="https://github.com/swiftiejerry/SMBU-Schedule-Sync" target="_blank" rel="noopener">GitHub</a>
+                  <span class="muted-pill">Preview auto-syncs with page theme</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="figure-tabs" style="margin-bottom: 8px;">
+                  <span id="schedule-theme-label" class="arch-label">Live UI Preview · Light Theme</span>
+                  <button id="zoom-schedule-btn" class="zoom-hint-btn" type="button">Expand ↗</button>
+                </div>
+                <div id="schedule-preview-frame" class="system-preview-frame" role="button" tabindex="0" aria-label="Expand SMBU-Schedule-Sync UI screenshot">
+                  <img id="schedule-preview-img" src="assets/figures/schedule_sync_light.webp" alt="SMBU-Schedule-Sync trilingual timetable and ICS export UI" loading="lazy" />
+                </div>
+                <p class="figure-caption" style="margin-top: 8px;">
+                  Trilingual timetable preview and idempotent .ics generator. Automatically switches between light and dark screenshots when toggling the site theme.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Experience, Teaching & Academic Record -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">03 · Industry, Teaching &amp; Coursework</div>
+            <h2 class="section-title">Experience &amp; Academic Foundation</h2>
+          </div>
+        </div>
+
+        <div class="exp-grid">
+          <div class="panel-card">
+            <h3 class="panel-heading">Industry &amp; Teaching Timeline</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="tl-top">
+                  <span class="tl-org">Shenzhen Yanxu Technology</span>
+                  <span class="tl-date">Oct 2025 – Mar 2026</span>
+                </div>
+                <div class="tl-role">AI Engineering Intern · Shenzhen, China</div>
+                <p class="tl-desc">Built a Selenium pipeline automating heterogeneous data extraction, cleaning, and normalization into JSON and tabular data; re-implemented a deep model's forward pass and ran hyperparameter grid search for production deployment.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-top">
+                  <span class="tl-org">Chengdu Huizhong Tianzhi Technology</span>
+                  <span class="tl-date">Jul 2025 – Aug 2025</span>
+                </div>
+                <div class="tl-role">Multimodal Model Evaluation Intern · Chengdu, China</div>
+                <p class="tl-desc">Developed and applied a structured failure-mode rubric across 1,000+ text-to-image outputs to surface recurring generation defects hidden behind aggregate quality scores.</p>
+              </div>
+              <div class="timeline-item">
+                <div class="tl-top">
+                  <span class="tl-org">New Channel International Education</span>
+                  <span class="tl-date">Apr 2026 – Jun 2026</span>
+                </div>
+                <div class="tl-role">English Teaching Assistant (IELTS) · Shenzhen, China</div>
+                <p class="tl-desc">Taught four-skill IELTS coursework, authored practice materials, graded assignments, and led 1-on-1 speaking clinics.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3 class="panel-heading">SMBU Academic Record</h3>
+            <div style="font-weight: 600; font-size: 15.5px;">Shenzhen MSU-BIT University (SMBU)</div>
+            <div style="font-size: 13.5px; color: var(--ink-muted); margin-top: 2px;">B.Eng. in Electronics &amp; Computer Engineering · Sep 2023 – Jun 2027 (Expected)</div>
+            <div class="edu-stats">
+              <span class="metric-pill">GPA 3.67 / 4.00</span>
+              <span class="metric-pill">Weighted Avg 82.92 / 100</span>
+              <span class="metric-pill">2nd-Class Scholarship (Top 10%)</span>
+            </div>
+            <div class="course-bars" aria-label="Upper-Division Core Coursework">
+              <div class="course-row">
+                <div class="course-label-row"><span>NLP &amp; Large Language Models</span><span class="course-score">98 / 100</span></div>
+                <div class="course-track"><div class="course-fill" style="width: 98%;"></div></div>
+              </div>
+              <div class="course-row">
+                <div class="course-label-row"><span>Data Warehouse &amp; Data Mining</span><span class="course-score">97 / 100</span></div>
+                <div class="course-track"><div class="course-fill" style="width: 97%;"></div></div>
+              </div>
+              <div class="course-row">
+                <div class="course-label-row"><span>Software Engineering</span><span class="course-score">94 / 100</span></div>
+                <div class="course-track"><div class="course-fill" style="width: 94%;"></div></div>
+              </div>
+              <div class="course-row">
+                <div class="course-label-row"><span>Parallel &amp; Distributed Programming</span><span class="course-score">93 / 100</span></div>
+                <div class="course-track"><div class="course-fill" style="width: 93%;"></div></div>
+              </div>
+              <div class="course-row">
+                <div class="course-label-row"><span>Machine Learning</span><span class="course-score">90 / 100</span></div>
+                <div class="course-track"><div class="course-fill" style="width: 90%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Extended Engineering & Open-Source Archive -->
+    <section id="archive" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">04 · Extended Engineering &amp; Coursework Archive</div>
+            <h2 class="section-title">Additional Projects &amp; Open-Source Contributions</h2>
+            <p class="section-sub">Supporting engineering artifacts, course platforms, and collaborative tools beyond the two-page CV summary.</p>
+          </div>
+        </div>
+
+        <div class="archive-grid">
+          <article class="archive-card">
+            <div>
+              <h3>IELTS Seat Watchdog</h3>
+              <div class="archive-stack">Tampermonkey · Flask · Docker · 28 Offline Tests</div>
+              <p>Browser-in-the-loop session monitor pairing a read-only Tampermonkey worker inside an authenticated Chrome session with a Dockerized Flask control plane, conservative randomized polling limits, 24h deduplication, and sub-second WeChat alerts.</p>
+            </div>
+            <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/ielts-seat-watchdog" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>AlgoVerifier</h3>
+              <div class="archive-stack">Pyodide (WebAssembly) · Judge0 · React · Web Workers</div>
+              <p>Course-project algorithm verification IDE integrating in-browser Python execution via Pyodide WebAssembly, remote C++ compilation via Judge0, and asynchronous Web Worker runtime and memory profiling.</p>
+            </div>
+            <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/2025-2026Fall-Semester-Programming-Final-Project" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>GNN Benchmark Study (IETP)</h3>
+              <div class="archive-stack">GCN · GAT · Advisor: Prof. Chun Li, SMBU</div>
+              <p>National Undergraduate Innovation &amp; Entrepreneurship Training Program project reproducing open-source GCN and GAT benchmarks while systematically validating paper assumptions on data splits, input dimensions, and controlled evaluation pipelines.</p>
+            </div>
+            <div><span class="muted-pill">Corroborated by Dr. Chun Li</span></div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>Network Valley</h3>
+              <div class="archive-stack">PixiJS (WebGL) · Vue 3 · Pinia · Nginx</div>
+              <p>Interactive Computer Networks learning SPA featuring a WebGL layer map across OSI and TCP/IP protocol stacks, randomized quizzes, mistake tracking, and Nginx caching.</p>
+            </div>
+            <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/network-valley" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>zyzReading</h3>
+              <div class="archive-stack">JavaScript · Collaborative Open Source · 23 Files</div>
+              <p>Interactive IELTS reading and listening assessment platform; contributed 1,028 lines across 23 files and cross-audited official question stems against keys to resolve 13 consistency discrepancies.</p>
+            </div>
+            <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/zyzReading" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+
+          <article class="archive-card">
+            <div>
+              <h3>SMBU-ECE-GRADE1-material</h3>
+              <div class="archive-stack">Open Coursework Archive · Bilingual ECE Resources</div>
+              <p>Compiled and publicly shared first-year Electronics &amp; Computer Engineering foundation textbooks and reference materials on GitHub for incoming SMBU undergraduates across tracks.</p>
+            </div>
+            <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/SMBU-ECE-GRADE1-material" target="_blank" rel="noopener">GitHub ↗</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>Diandian (Dean) Zuo · Shenzhen, China · <a href="https://orcid.org/0009-0008-7240-5791" target="_blank" rel="noopener">ORCID 0009-0008-7240-5791</a></div>
+      <div class="mono" style="font-size: 11.5px;">Press <kbd style="padding:1px 5px;border:1px solid var(--border);border-radius:3px;">T</kbd> to toggle theme · Verified public DOIs &amp; repositories</div>
+    </div>
+  </footer>
+
+  <!-- Global Figure Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-dialog">
+      <div class="lightbox-bar">
+        <span id="lightbox-title" class="lightbox-title">Figure Preview</span>
+        <div class="lightbox-controls">
+          <button id="lb-prev" class="btn btn-sm" type="button" style="display:none;">← Prev</button>
+          <button id="lb-next" class="btn btn-sm" type="button" style="display:none;">Next →</button>
+          <a id="lb-open-raw" class="btn btn-sm" href="#" target="_blank" rel="noopener">Open Full Size ↗</a>
+          <button id="lb-close" class="btn btn-sm" type="button" aria-label="Close lightbox">Close (Esc)</button>
+        </div>
+      </div>
+      <div class="lightbox-body">
+        <img id="lb-img" alt="" />
+      </div>
+      <div id="lb-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

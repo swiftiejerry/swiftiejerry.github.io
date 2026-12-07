@@ -1,56 +1,85 @@
+/* Motion Prompt · Kit easings & palette foundation
+ * Adopted from swiftiejerry/awesome-design-md@ef729b27 (Claude Editorial Design System) */
 :root {
-  --bg: #FAF9F6;
-  --surface: #FFFFFF;
-  --surface-muted: #F3F2EC;
-  --surface-elevated: #FFFFFF;
-  --ink: #141518;
-  --ink-secondary: #363940;
-  --ink-muted: #5A5D66;
-  --border: #E5E3DC;
-  --border-strong: #CECBC0;
-  --accent: #1E40AF;
-  --accent-hover: #17338D;
-  --accent-soft: rgba(30, 64, 175, 0.08);
-  --amber: #B45309;
-  --amber-soft: rgba(180, 83, 9, 0.09);
-  --emerald: #047857;
-  --emerald-soft: rgba(4, 120, 87, 0.09);
-  --figure-bg: #F8F8F6;
-  --figure-border: #E2E0D8;
-  --nav-bg: rgba(250, 249, 246, 0.86);
-  --shadow-sm: 0 1px 2px rgba(20, 21, 24, 0.04);
-  --shadow-md: 0 8px 24px rgba(20, 21, 24, 0.06);
-  --shadow-lg: 0 24px 60px rgba(10, 12, 18, 0.28);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  /* Anthropic Warm Parchment Light Mode */
+  --bg: #F5F4ED;
+  --surface: #FAF9F5;
+  --surface-pure: #FFFFFF;
+  --surface-muted: #E8E6DC;
+  --surface-elevated: #FAF9F5;
+  --ink: #141413;
+  --ink-secondary: #3D3D3A;
+  --ink-muted: #5E5D59;
+  --ink-subtle: #87867F;
+  --border: #E8E6DC;
+  --border-soft: #F0EEE6;
+  --border-strong: #D1CFC5;
+  --ring: #D1CFC5;
+  --ring-deep: #C2C0B6;
+  --accent: #C96442;
+  --accent-hover: #B35435;
+  --accent-soft: rgba(201, 100, 66, 0.11);
+  --accent-ring: rgba(201, 100, 66, 0.24);
+  --amber: #9A5B13;
+  --amber-soft: rgba(154, 91, 19, 0.10);
+  --amber-border: rgba(154, 91, 19, 0.22);
+  --emerald: #2B6B4F;
+  --emerald-soft: rgba(43, 107, 79, 0.10);
+  --emerald-border: rgba(43, 107, 79, 0.22);
+  --focus-ring: #3898EC;
+  --figure-bg: #F5F4ED;
+  --figure-border: #E8E6DC;
+  --nav-bg: rgba(245, 244, 237, 0.88);
+  --spotlight-core: rgba(255, 255, 255, 0.65);
+  --spotlight-border: rgba(201, 100, 66, 0.62);
+  --shadow-sm: 0 1px 2px rgba(20, 20, 19, 0.04), 0 0 0 1px var(--border-soft);
+  --shadow-md: 0 4px 24px rgba(20, 20, 19, 0.05), 0 0 0 1px var(--border);
+  --shadow-lg: 0 24px 60px rgba(20, 20, 19, 0.28);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
   --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Motion Prompt Shared Kit Curves (eOut = easeOutCubic, eIO = easeInOutCubic) */
+  --mp-ease-out: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --mp-ease-io: cubic-bezier(0.645, 0.045, 0.355, 1);
 }
 
 [data-theme="dark"] {
-  --bg: #0C0E12;
-  --surface: #131720;
-  --surface-muted: #1A202C;
-  --surface-elevated: #171C27;
-  --ink: #ECEBE4;
-  --ink-secondary: #D1D5DB;
-  --ink-muted: #9CA3AF;
-  --border: #252C3B;
-  --border-strong: #374151;
-  --accent: #60A5FA;
-  --accent-hover: #93C5FD;
-  --accent-soft: rgba(96, 165, 250, 0.12);
-  --amber: #F59E0B;
-  --amber-soft: rgba(245, 158, 11, 0.14);
-  --emerald: #34D399;
-  --emerald-soft: rgba(52, 211, 153, 0.12);
-  --figure-bg: #F6F5F0;
-  --figure-border: #2E3748;
-  --nav-bg: rgba(12, 14, 18, 0.86);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  /* Anthropic Warm Obsidian Dark Mode */
+  --bg: #141413;
+  --surface: #1D1D1B;
+  --surface-pure: #242422;
+  --surface-muted: #272724;
+  --surface-elevated: #232320;
+  --ink: #FAF9F5;
+  --ink-secondary: #D4D2C9;
+  --ink-muted: #B0AEA5;
+  --ink-subtle: #87867F;
+  --border: #30302E;
+  --border-soft: #262624;
+  --border-strong: #4D4C48;
+  --ring: #3D3D3A;
+  --ring-deep: #4D4C48;
+  --accent: #D97757;
+  --accent-hover: #E38A6C;
+  --accent-soft: rgba(217, 119, 87, 0.14);
+  --accent-ring: rgba(217, 119, 87, 0.28);
+  --amber: #E09F3E;
+  --amber-soft: rgba(224, 159, 62, 0.14);
+  --amber-border: rgba(224, 159, 62, 0.25);
+  --emerald: #52B788;
+  --emerald-soft: rgba(82, 183, 136, 0.14);
+  --emerald-border: rgba(82, 183, 136, 0.24);
+  --figure-bg: #F5F4ED;
+  --figure-border: #30302E;
+  --nav-bg: rgba(20, 20, 19, 0.88);
+  --spotlight-core: rgba(250, 249, 245, 0.10);
+  --spotlight-border: rgba(217, 119, 87, 0.78);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 1px var(--border-soft);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35), 0 0 0 1px var(--border);
   --shadow-lg: 0 24px 70px rgba(0, 0, 0, 0.65);
 }
 
@@ -69,16 +98,16 @@ body {
   color: var(--ink);
   font-family: var(--font-sans);
   font-size: 15.5px;
-  line-height: 1.65;
+  line-height: 1.60;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color 0.22s ease, color 0.22s ease;
 }
 
 a {
   color: var(--accent);
   text-decoration: none;
-  transition: color 0.15s ease, opacity 0.15s ease;
+  transition: color 0.16s ease, opacity 0.16s ease;
 }
 
 a:hover {
@@ -86,7 +115,7 @@ a:hover {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -117,6 +146,27 @@ a:hover {
   border-bottom: 1px solid var(--border);
 }
 
+/* Motion Prompt #079 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#079 */
+.scroll-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: transparent;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scroll-progress-fill {
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
 .nav-inner {
   display: flex;
   align-items: center;
@@ -142,38 +192,59 @@ a:hover {
 .brand-mark {
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  background: #1B365D;
-  color: #FAF9F6;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--bg);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-serif);
   font-size: 13px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  box-shadow: 0 0 0 1px var(--ring);
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
+/* Motion Prompt #086 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#086 */
 .nav-links a {
+  position: relative;
   color: var(--ink-muted);
   font-size: 13.5px;
   font-weight: 500;
-  padding: 6px 11px;
+  padding: 6px 10px;
   border-radius: var(--radius-sm);
-  transition: color 0.15s ease, background-color 0.15s ease;
+  transition: color 0.18s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: right center;
+  transform: scaleX(0);
+  transition: transform 0.3s var(--mp-ease-out);
 }
 
 .nav-links a:hover,
 .nav-links a.active {
   color: var(--ink);
-  background: var(--surface-muted);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform-origin: left center;
+  transform: scaleX(1);
 }
 
 .nav-actions {
@@ -183,6 +254,7 @@ a:hover {
   flex-shrink: 0;
 }
 
+/* Claude DESIGN.md Warm Sand & Terracotta Ring Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -193,35 +265,36 @@ a:hover {
   font-weight: 500;
   padding: 8px 14px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--ink);
+  border: none;
+  background: var(--surface-pure);
+  color: var(--ink-secondary);
+  box-shadow: 0 0 0 1px var(--ring);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease, transform 0.16s var(--mp-ease-out);
   white-space: nowrap;
 }
 
 .btn:hover {
-  border-color: var(--border-strong);
   background: var(--surface-muted);
   color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ring-deep);
   transform: translateY(-1px);
 }
 
 .btn-primary {
   background: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
+  color: #FAF9F5;
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .btn-primary:hover {
   background: var(--accent-hover);
-  border-color: var(--accent-hover);
-  color: #FFFFFF;
+  color: #FAF9F5;
+  box-shadow: 0 0 0 1px var(--accent-hover);
 }
 
 .btn-sm {
-  padding: 5px 10px;
+  padding: 5px 11px;
   font-size: 12.5px;
 }
 
@@ -233,17 +306,18 @@ a:hover {
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: none;
+  background: var(--surface-pure);
   color: var(--ink);
+  box-shadow: 0 0 0 1px var(--ring);
   cursor: pointer;
   font-size: 15px;
-  transition: background-color 0.15s ease, border-color 0.15s ease;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
 }
 
 .icon-btn:hover {
   background: var(--surface-muted);
-  border-color: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--ring-deep);
 }
 
 /* Hero Section */
@@ -266,24 +340,21 @@ a:hover {
   font-family: var(--font-mono);
   font-size: 11.5px;
   font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--accent);
   background: var(--accent-soft);
-  padding: 4px 11px;
+  padding: 4px 12px;
   border-radius: 999px;
-  border: 1px solid rgba(30, 64, 175, 0.16);
+  border: 1px solid var(--accent-ring);
   margin-bottom: 14px;
-}
-
-[data-theme="dark"] .eyebrow {
-  border-color: rgba(96, 165, 250, 0.25);
 }
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.25rem, 4vw, 3.1rem);
-  font-weight: 600;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.35rem, 4.1vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1.10;
+  letter-spacing: -0.022em;
   margin: 0 0 14px;
   color: var(--ink);
 }
@@ -296,7 +367,7 @@ a:hover {
 
 .hero-thesis {
   font-size: 17px;
-  line-height: 1.6;
+  line-height: 1.60;
   color: var(--ink-secondary);
   margin: 0 0 22px;
   max-width: 62ch;
@@ -305,7 +376,7 @@ a:hover {
 .hero-thesis em {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 18px;
+  font-size: 18.5px;
   color: var(--ink);
 }
 
@@ -340,12 +411,13 @@ a:hover {
 .proof-label {
   font-size: 12px;
   color: var(--ink-muted);
-  line-height: 1.35;
+  line-height: 1.40;
   margin-top: 3px;
 }
 
 /* Verification Index Card */
 .index-card {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -395,7 +467,7 @@ a:hover {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
 }
 
 .index-list {
@@ -413,7 +485,7 @@ a:hover {
   border-radius: var(--radius-sm);
   color: var(--ink);
   font-size: 13px;
-  transition: background-color 0.12s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
 
 .index-row:hover {
@@ -454,7 +526,7 @@ a:hover {
 
 /* Section Layout */
 .section {
-  padding: 52px 0;
+  padding: 56px 0;
   border-bottom: 1px solid var(--border);
   scroll-margin-top: 68px;
 }
@@ -484,49 +556,97 @@ a:hover {
 
 .section-title {
   font-family: var(--font-serif);
-  font-size: clamp(1.65rem, 2.6vw, 2.15rem);
-  font-weight: 600;
+  font-size: clamp(1.7rem, 2.7vw, 2.2rem);
+  font-weight: 500;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.18;
   margin: 0;
 }
 
 .section-sub {
   font-size: 14.5px;
+  line-height: 1.60;
   color: var(--ink-muted);
   margin: 6px 0 0;
   max-width: 68ch;
 }
 
-/* Filter Bar */
-.filter-bar {
-  display: flex;
+/* Motion Prompt #060 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#060 */
+.seg-control {
+  position: relative;
+  display: inline-flex;
   flex-wrap: wrap;
-  gap: 8px;
+  align-items: center;
+  gap: 4px;
+  background: var(--surface-muted);
+  padding: 4px;
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+.seg-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-radius: 7px;
+  background: var(--ink);
+  box-shadow: 0 2px 6px rgba(20, 20, 19, 0.16);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.25s var(--mp-ease-io), width 0.25s var(--mp-ease-io), height 0.25s var(--mp-ease-io), opacity 0.15s ease;
+}
+
+.seg-indicator.ready {
+  opacity: 1;
+}
+
+.figure-tab-group.seg-control .seg-indicator {
+  background: var(--surface);
+  border-radius: 6px;
+  box-shadow: 0 1px 3px rgba(20, 20, 19, 0.10), 0 0 0 1px var(--border);
 }
 
 .filter-btn {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 500;
   padding: 6px 12px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border-radius: 7px;
+  border: none;
+  background: transparent;
   color: var(--ink-muted);
   cursor: pointer;
-  transition: all 0.15s ease;
+  transition: color 0.22s var(--mp-ease-io);
 }
 
 .filter-btn:hover {
   color: var(--ink);
-  border-color: var(--border-strong);
 }
 
 .filter-btn.active {
-  background: var(--ink);
   color: var(--bg);
-  border-color: var(--ink);
+}
+
+/* Fallback background if JS indicator hasn't initialized */
+.seg-control:not(.seg-ready) .filter-btn.active {
+  background: var(--ink);
+}
+
+/* Motion Prompt #074 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#074 */
+[data-reveal].mp-reveal-init {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+[data-reveal].mp-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.7s var(--mp-ease-out), transform 0.7s var(--mp-ease-out);
 }
 
 /* Research Cards */
@@ -536,23 +656,46 @@ a:hover {
   gap: 22px;
 }
 
+/* Motion Prompt #256 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#256 */
 .paper-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   padding: 24px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
   scroll-margin-top: 84px;
 }
 
 .paper-card:hover {
-  border-color: var(--border-strong);
+  border-color: var(--ring);
   box-shadow: var(--shadow-md);
 }
 
 .paper-card.hidden {
   display: none;
+}
+
+.paper-card.flip-exiting {
+  opacity: 0 !important;
+  transform: scale(0.75) !important;
+  transition: transform 0.25s var(--mp-ease-out), opacity 0.25s var(--mp-ease-out) !important;
+  pointer-events: none;
+}
+
+.paper-card.flip-entering {
+  animation: mpFlipEnter 0.35s var(--mp-ease-out) both;
+}
+
+@keyframes mpFlipEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
 }
 
 .paper-card-grid {
@@ -582,7 +725,7 @@ a:hover {
   font-size: 11px;
   font-weight: 500;
   padding: 2px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
   border: 1px solid transparent;
 }
 
@@ -594,13 +737,13 @@ a:hover {
 .badge-working {
   background: var(--amber-soft);
   color: var(--amber);
-  border-color: rgba(180, 83, 9, 0.22);
+  border-color: var(--amber-border);
 }
 
 .badge-published {
   background: var(--emerald-soft);
   color: var(--emerald);
-  border-color: rgba(4, 120, 87, 0.22);
+  border-color: var(--emerald-border);
 }
 
 .badge-track {
@@ -612,8 +755,8 @@ a:hover {
 .paper-title {
   font-family: var(--font-serif);
   font-size: 21px;
-  font-weight: 600;
-  line-height: 1.28;
+  font-weight: 500;
+  line-height: 1.24;
   letter-spacing: -0.015em;
   margin: 0 0 8px;
   color: var(--ink);
@@ -631,6 +774,7 @@ a:hover {
   gap: 8px;
   margin-bottom: 14px;
   font-size: 14px;
+  line-height: 1.60;
   color: var(--ink-secondary);
 }
 
@@ -656,7 +800,7 @@ a:hover {
   color: var(--accent);
   background: var(--accent-soft);
   padding: 3px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .paper-actions {
@@ -671,7 +815,7 @@ a:hover {
   font-size: 11px;
   color: var(--ink-muted);
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 5px;
   background: var(--surface-muted);
 }
 
@@ -690,28 +834,31 @@ a:hover {
 }
 
 .figure-tab-group {
-  display: inline-flex;
-  background: var(--surface-muted);
-  padding: 3px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  padding: 3px;
 }
 
 .fig-tab {
+  position: relative;
+  z-index: 1;
   font-family: var(--font-mono);
   font-size: 11px;
-  padding: 4px 9px;
+  font-weight: 500;
+  padding: 4px 10px;
   border: none;
   background: transparent;
   color: var(--ink-muted);
-  border-radius: 4px;
+  border-radius: 5px;
   cursor: pointer;
-  transition: all 0.12s ease;
+  transition: color 0.2s var(--mp-ease-io);
 }
 
 .fig-tab.active {
-  background: var(--surface);
   color: var(--ink);
+}
+
+.seg-control:not(.seg-ready) .fig-tab.active {
+  background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
 
@@ -721,14 +868,16 @@ a:hover {
   color: var(--ink-muted);
   background: transparent;
   border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 4px 8px;
+  border-radius: 6px;
+  padding: 4px 9px;
   cursor: pointer;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
 }
 
 .zoom-hint-btn:hover {
   color: var(--accent);
   border-color: var(--accent);
+  background: var(--accent-soft);
 }
 
 .figure-frame {
@@ -738,7 +887,7 @@ a:hover {
   padding: 10px;
   cursor: zoom-in;
   overflow: hidden;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.16s ease;
 }
 
 .figure-frame:hover {
@@ -751,12 +900,12 @@ a:hover {
   height: auto;
   max-height: 270px;
   object-fit: contain;
-  border-radius: 4px;
+  border-radius: 5px;
 }
 
 .figure-caption {
-  font-size: 12px;
-  line-height: 1.45;
+  font-size: 12.5px;
+  line-height: 1.48;
   color: var(--ink-muted);
 }
 
@@ -785,10 +934,10 @@ a:hover {
 
 .system-title {
   font-family: var(--font-serif);
-  font-size: 23px;
-  font-weight: 600;
+  font-size: 23.5px;
+  font-weight: 500;
   margin: 0 0 6px;
-  line-height: 1.25;
+  line-height: 1.22;
 }
 
 /* Lattice Interactive Architecture Inspector */
@@ -825,6 +974,8 @@ a:hover {
 }
 
 .arch-node {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -835,7 +986,7 @@ a:hover {
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  transition: all 0.14s ease;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
   min-width: 0;
 }
 
@@ -846,7 +997,7 @@ a:hover {
 .arch-node.active {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: #FAF9F5;
 }
 
 .arch-step {
@@ -896,7 +1047,7 @@ a:hover {
 .arch-inspector-desc {
   margin: 0;
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink-secondary);
 }
 
@@ -906,6 +1057,11 @@ a:hover {
   border-radius: var(--radius-md);
   padding: 8px;
   cursor: zoom-in;
+  transition: border-color 0.16s ease;
+}
+
+.system-preview-frame:hover {
+  border-color: var(--accent);
 }
 
 .system-preview-frame img {
@@ -934,34 +1090,80 @@ a:hover {
 
 .panel-heading {
   font-family: var(--font-serif);
-  font-size: 19px;
-  font-weight: 600;
-  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 500;
+  margin: 0 0 18px;
   padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 
+/* Motion Prompt #145 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#145 */
 .timeline {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+  padding-left: 26px;
+}
+
+.timeline-track {
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 10px;
+  width: 3px;
+  background: var(--border-strong);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timeline-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transform-origin: top center;
+  transform: scaleY(var(--tl-progress, 1));
+  will-change: transform;
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 16px;
-  border-left: 2px solid var(--border);
+  --q: 1;
 }
 
-.timeline-item::before {
+.timeline-dot {
+  position: absolute;
+  left: -26px;
+  top: 4px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2.5px solid var(--border-strong);
+  transition: border-color 0.2s var(--mp-ease-out);
+  z-index: 1;
+}
+
+.timeline-item.dot-active .timeline-dot {
+  border-color: var(--accent);
+}
+
+.timeline-dot::after {
   content: "";
   position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 8px;
-  height: 8px;
+  inset: 2px;
   border-radius: 50%;
   background: var(--accent);
+  transform: scale(var(--q, 1));
+  transform-origin: center;
+}
+
+.tl-body {
+  opacity: calc(0.28 + 0.72 * var(--q, 1));
+  transform: translateX(calc((1 - var(--q, 1)) * 16px));
+  will-change: transform, opacity;
 }
 
 .tl-top {
@@ -993,6 +1195,7 @@ a:hover {
 
 .tl-desc {
   font-size: 13.5px;
+  line-height: 1.58;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -1007,7 +1210,7 @@ a:hover {
 .course-bars {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 11px;
 }
 
 .course-row {
@@ -1041,7 +1244,7 @@ a:hover {
   border-radius: 999px;
 }
 
-/* Extended Archive Grid */
+/* Motion Prompt #154 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#154 */
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1049,6 +1252,8 @@ a:hover {
 }
 
 .archive-card {
+  position: relative;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
@@ -1058,25 +1263,72 @@ a:hover {
   justify-content: space-between;
   gap: 12px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.archive-card::before,
+.arch-node::before,
+.index-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    160px circle at var(--mx, -999px) var(--my, -999px),
+    var(--spotlight-core),
+    transparent 70%
+  );
+  opacity: var(--spot-on, 0);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.18s ease;
+}
+
+.archive-card::after,
+.arch-node::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    180px circle at var(--mx, -999px) var(--my, -999px),
+    var(--spotlight-border),
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-on, 0);
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 0.18s ease;
+}
+
+.archive-card > *,
+.arch-node > *,
+.index-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .archive-card h3 {
   font-family: var(--font-serif);
-  font-size: 17.5px;
-  font-weight: 600;
+  font-size: 18px;
+  font-weight: 500;
   margin: 0 0 4px;
 }
 
 .archive-stack {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--ink-muted);
+  color: var(--ink-subtle);
   margin-bottom: 8px;
 }
 
 .archive-card p {
   font-size: 13.5px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -1097,7 +1349,7 @@ a:hover {
   gap: 12px;
 }
 
-/* Lightbox Modal */
+/* Motion Prompt #162 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#162 */
 .lightbox {
   position: fixed;
   inset: 0;
@@ -1106,12 +1358,22 @@ a:hover {
   align-items: center;
   justify-content: center;
   padding: 24px;
-  background: rgba(10, 12, 16, 0.84);
-  backdrop-filter: blur(6px);
+  background: rgba(14, 18, 28, 0);
+  backdrop-filter: blur(0px);
+  transition: background-color 0.45s var(--mp-ease-out), backdrop-filter 0.45s var(--mp-ease-out);
 }
 
 .lightbox.open {
   display: flex;
+}
+
+.lightbox.active {
+  background: rgba(14, 18, 28, 0.82);
+  backdrop-filter: blur(6px);
+}
+
+.lightbox.closing {
+  transition: background-color 0.35s var(--mp-ease-io), backdrop-filter 0.35s var(--mp-ease-io);
 }
 
 .lightbox-dialog {
@@ -1125,6 +1387,18 @@ a:hover {
   flex-direction: column;
   overflow: hidden;
   box-shadow: var(--shadow-lg);
+  transform-origin: center center;
+  will-change: transform, opacity;
+}
+
+.lightbox-bar,
+.lightbox-caption {
+  transition: opacity 0.23s var(--mp-ease-out) 0.18s;
+}
+
+.lightbox:not(.active) .lightbox-bar,
+.lightbox:not(.active) .lightbox-caption {
+  opacity: 0;
 }
 
 .lightbox-bar {
@@ -1149,6 +1423,14 @@ a:hover {
   gap: 8px;
 }
 
+.lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 0 4px;
+}
+
 .lightbox-body {
   padding: 16px;
   background: var(--figure-bg);
@@ -1171,28 +1453,113 @@ a:hover {
   border-top: 1px solid var(--border);
 }
 
-/* Toast Notification */
-.toast {
+/* Motion Prompt #151 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#151 */
+.back-to-top {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 110;
-  background: var(--ink);
-  color: var(--bg);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  padding: 10px 16px;
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-md);
+  right: 22px;
+  bottom: 22px;
+  z-index: 95;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: #FAF9F5;
+  font-size: 17px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(20, 20, 19, 0.22);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.25s var(--mp-ease-out), transform 0.25s var(--mp-ease-out), background-color 0.2s ease, bottom 0.22s var(--mp-ease-out);
+}
+
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.back-to-top:hover {
+  background: var(--accent-hover);
+}
+
+body.has-toast .back-to-top.visible {
+  bottom: 78px;
+}
+
+/* Motion Prompt #056 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#056 */
+.toast {
+  position: fixed;
+  bottom: 16px;
+  right: 18px;
+  z-index: 110;
+  background: #26282C;
+  color: #FAF9F5;
+  border: 1px solid #3A3B40;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  padding: 11px 16px 14px;
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateX(240px);
+  pointer-events: none;
+  transition: transform 0.35s var(--mp-ease-io), opacity 0.35s var(--mp-ease-io);
 }
 
 .toast.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateX(0);
+  transition: transform 0.35s var(--mp-ease-out), opacity 0.25s var(--mp-ease-out);
+}
+
+.toast-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FAF9F5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.toast-timer-track {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 5px;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.toast-timer-bar {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.toast.show .toast-timer-bar.running {
+  transform: scaleX(0);
+  transition: transform 1.8s linear;
 }
 
 /* Responsive Breakpoints */
@@ -1243,5 +1610,32 @@ a:hover {
   .archive-grid,
   .arch-nodes {
     grid-template-columns: 1fr;
+  }
+}
+
+/* Accessibility: honor user reduced-motion preference across all Motion Prompt ports */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal].mp-reveal-init {
+    opacity: 1;
+    transform: none;
+  }
+
+  .timeline-item {
+    --q: 1 !important;
+  }
+
+  .tl-body {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

@@ -13,7 +13,7 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <script>
     (function () {
       try {
@@ -46,6 +46,9 @@
           <span id="theme-icon" aria-hidden="true">☾</span>
         </button>
       </div>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scroll-progress-fill" class="scroll-progress-fill"></div>
     </div>
   </header>
 
@@ -115,8 +118,8 @@
             </li>
             <li>
               <a class="index-row" href="#paper-w4">
-                <span class="index-row-left"><span class="index-code">W4</span><span class="index-name">Rare-Domain Construct Audit</span></span>
-                <span class="index-meta">42,525 merges · 100% edges</span>
+                <span class="index-row-left"><span class="index-code">W4</span><span class="index-name">Rare-Domain Spatial Audit</span></span>
+                <span class="index-meta">42.5k merges · 100% edges</span>
               </a>
             </li>
             <li>
@@ -160,17 +163,18 @@
             <h2 class="section-title">Research &amp; Working Papers</h2>
             <p class="section-sub">Every working paper is backed by a public GitHub repository, reproducible scripts, and a registered Zenodo software Concept DOI.</p>
           </div>
-          <div class="filter-bar" role="tablist" aria-label="Filter research items">
-            <button class="filter-btn active" type="button" data-filter="all">All (6)</button>
-            <button class="filter-btn" type="button" data-filter="agents">Sequential Agents (2)</button>
-            <button class="filter-btn" type="button" data-filter="spatial">Spatial Biology &amp; Graphs (3)</button>
-            <button class="filter-btn" type="button" data-filter="bandits">Online Decision-Making (1)</button>
+          <div class="filter-bar seg-control" role="tablist" aria-label="Filter research items">
+            <span class="seg-indicator" aria-hidden="true"></span>
+            <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-filter="all">All (6)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="agents">Sequential Agents (2)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="spatial">Spatial Biology &amp; Graphs (3)</button>
+            <button class="filter-btn" type="button" role="tab" aria-selected="false" data-filter="bandits">Online Decision-Making (1)</button>
           </div>
         </div>
 
         <div class="research-stack">
           <!-- W1: BabyAI -->
-          <article id="paper-w1" class="paper-card" data-category="agents">
+          <article id="paper-w1" class="paper-card" data-category="agents" data-reveal>
             <div class="paper-card-grid">
               <div>
                 <div class="badge-row">
@@ -201,9 +205,10 @@
 
               <div class="figure-panel" data-fig-group="w1">
                 <div class="figure-tabs">
-                  <div class="figure-tab-group">
-                    <button class="fig-tab active" type="button" data-src="assets/figures/babyai_fig1.webp" data-caption="Figure 1 — Controlled isolation carrier, dual-state forward anatomy, and 7-arm paired continuation protocol (n = 1,000 opportunities/controller).">Fig. 1 · Protocol</button>
-                    <button class="fig-tab" type="button" data-src="assets/figures/babyai_fig2.webp" data-caption="Figure 2 — Paired McNemar outcome composition and exact Clopper–Pearson bounds across controllers C1, C3, and C4.">Fig. 2 · Contrasts</button>
+                  <div class="figure-tab-group seg-control" role="tablist" aria-label="BabyAI figure switcher">
+                    <span class="seg-indicator" aria-hidden="true"></span>
+                    <button class="fig-tab active" type="button" role="tab" aria-selected="true" data-src="assets/figures/babyai_fig1.webp" data-caption="Figure 1 — Controlled isolation carrier, dual-state forward anatomy, and 7-arm paired continuation protocol (n = 1,000 opportunities/controller).">Fig. 1 · Protocol</button>
+                    <button class="fig-tab" type="button" role="tab" aria-selected="false" data-src="assets/figures/babyai_fig2.webp" data-caption="Figure 2 — Paired McNemar outcome composition and exact Clopper–Pearson bounds across controllers C1, C3, and C4.">Fig. 2 · Contrasts</button>
                   </div>
                   <button class="zoom-hint-btn" type="button">Expand ↗</button>
                 </div>
@@ -216,7 +221,7 @@
           </article>
 
           <!-- W3: Spatial Edit Audit -->
-          <article id="paper-w3" class="paper-card" data-category="spatial">
+          <article id="paper-w3" class="paper-card" data-category="spatial" data-reveal>
             <div class="paper-card-grid">
               <div>
                 <div class="badge-row">
@@ -247,9 +252,10 @@
 
               <div class="figure-panel" data-fig-group="w3">
                 <div class="figure-tabs">
-                  <div class="figure-tab-group">
-                    <button class="fig-tab active" type="button" data-src="assets/figures/spatial_edit_fig2.webp" data-caption="Figure 2 — Asymmetric recall collapse, joint eP–eQ score space, and spatial tile selection contrasting Mean vs. Min rules.">Fig. 1 · Score Space</button>
-                    <button class="fig-tab" type="button" data-src="assets/figures/spatial_edit_fig1.webp" data-caption="Figure 1 — Simulation strata (B1–B4), 1,636 injection cases, three evaluator arms, and four-level statistical hierarchy.">Fig. 2 · Design</button>
+                  <div class="figure-tab-group seg-control" role="tablist" aria-label="Spatial Edit Audit figure switcher">
+                    <span class="seg-indicator" aria-hidden="true"></span>
+                    <button class="fig-tab active" type="button" role="tab" aria-selected="true" data-src="assets/figures/spatial_edit_fig2.webp" data-caption="Figure 2 — Asymmetric recall collapse, joint eP–eQ score space, and spatial tile selection contrasting Mean vs. Min rules.">Fig. 1 · Score Space</button>
+                    <button class="fig-tab" type="button" role="tab" aria-selected="false" data-src="assets/figures/spatial_edit_fig1.webp" data-caption="Figure 1 — Simulation strata (B1–B4), 1,636 injection cases, three evaluator arms, and four-level statistical hierarchy.">Fig. 2 · Design</button>
                   </div>
                   <button class="zoom-hint-btn" type="button">Expand ↗</button>
                 </div>
@@ -262,7 +268,7 @@
           </article>
 
           <!-- W4: Spatial Domain Audit -->
-          <article id="paper-w4" class="paper-card" data-category="spatial">
+          <article id="paper-w4" class="paper-card" data-category="spatial" data-reveal>
             <div class="paper-card-grid">
               <div>
                 <div class="badge-row">
@@ -293,9 +299,10 @@
 
               <div class="figure-panel" data-fig-group="w4">
                 <div class="figure-tabs">
-                  <div class="figure-tab-group">
-                    <button class="fig-tab active" type="button" data-src="assets/figures/spatial_domain_fig5.webp" data-caption="Figure 5 — Uniform batching (0.78%) vs. spatial median bisection (69.4%) vs. 1-hop halo restoring 100% usable spatial edges.">Fig. 1 · Edge Retention</button>
-                    <button class="fig-tab" type="button" data-src="assets/figures/spatial_domain_fig1.webp" data-caption="Figure 1 — Ground-truth Visium A1 tissue domains showing the 5 rare domains covering 280 of 3,484 spots (8.0%).">Fig. 2 · Rare Domains</button>
+                  <div class="figure-tab-group seg-control" role="tablist" aria-label="Spatial Domain Audit figure switcher">
+                    <span class="seg-indicator" aria-hidden="true"></span>
+                    <button class="fig-tab active" type="button" role="tab" aria-selected="true" data-src="assets/figures/spatial_domain_fig5.webp" data-caption="Figure 5 — Uniform batching (0.78%) vs. spatial median bisection (69.4%) vs. 1-hop halo restoring 100% usable spatial edges.">Fig. 1 · Edge Retention</button>
+                    <button class="fig-tab" type="button" role="tab" aria-selected="false" data-src="assets/figures/spatial_domain_fig1.webp" data-caption="Figure 1 — Ground-truth Visium A1 tissue domains showing the 5 rare domains covering 280 of 3,484 spots (8.0%).">Fig. 2 · Rare Domains</button>
                   </div>
                   <button class="zoom-hint-btn" type="button">Expand ↗</button>
                 </div>
@@ -308,7 +315,7 @@
           </article>
 
           <!-- W2: AHM -->
-          <article id="paper-w2" class="paper-card" data-category="agents">
+          <article id="paper-w2" class="paper-card" data-category="agents" data-reveal>
             <div class="paper-card-grid">
               <div>
                 <div class="badge-row">
@@ -339,9 +346,10 @@
 
               <div class="figure-panel" data-fig-group="w2">
                 <div class="figure-tabs">
-                  <div class="figure-tab-group">
-                    <button class="fig-tab active" type="button" data-src="assets/figures/ahm_fig1.webp" data-caption="Figure 1 — Three-tier associative memory arbitration loop and four-stage diagnostic audit pipeline.">Fig. 1 · Framework</button>
-                    <button class="fig-tab" type="button" data-src="assets/figures/ahm_fig3.webp" data-caption="Figure 3 — MGAR-matched vs. per-step override-rate-matched causal controls validating near-goal gating.">Fig. 2 · Controls</button>
+                  <div class="figure-tab-group seg-control" role="tablist" aria-label="Associative Memory Audit figure switcher">
+                    <span class="seg-indicator" aria-hidden="true"></span>
+                    <button class="fig-tab active" type="button" role="tab" aria-selected="true" data-src="assets/figures/ahm_fig1.webp" data-caption="Figure 1 — Three-tier associative memory arbitration loop and four-stage diagnostic audit pipeline.">Fig. 1 · Framework</button>
+                    <button class="fig-tab" type="button" role="tab" aria-selected="false" data-src="assets/figures/ahm_fig3.webp" data-caption="Figure 3 — MGAR-matched vs. per-step override-rate-matched causal controls validating near-goal gating.">Fig. 2 · Controls</button>
                   </div>
                   <button class="zoom-hint-btn" type="button">Expand ↗</button>
                 </div>
@@ -354,7 +362,7 @@
           </article>
 
           <!-- C1: ICCSM 2025 -->
-          <article id="paper-c1" class="paper-card" data-category="bandits">
+          <article id="paper-c1" class="paper-card" data-category="bandits" data-reveal>
             <div class="paper-card-grid single-col">
               <div>
                 <div class="badge-row">
@@ -382,7 +390,7 @@
           </article>
 
           <!-- R: Spatial Multi-Omics w/ Prof. Le Ouyang -->
-          <article id="paper-r" class="paper-card" data-category="spatial">
+          <article id="paper-r" class="paper-card" data-category="spatial" data-reveal>
             <div class="paper-card-grid single-col">
               <div>
                 <div class="badge-row">
@@ -425,7 +433,7 @@
 
         <div class="systems-grid">
           <!-- Flagship 1: Lattice -->
-          <article id="sys-lattice" class="system-card">
+          <article id="sys-lattice" class="system-card" data-reveal>
             <div class="system-top">
               <div>
                 <div class="badge-row">
@@ -498,7 +506,7 @@
           </article>
 
           <!-- Flagship 2: SMBU-Schedule-Sync -->
-          <article id="sys-schedule" class="system-card">
+          <article id="sys-schedule" class="system-card" data-reveal>
             <div class="system-top">
               <div>
                 <div class="badge-row">
@@ -556,37 +564,47 @@
         </div>
 
         <div class="exp-grid">
-          <div class="panel-card">
+          <div class="panel-card" data-reveal>
             <h3 class="panel-heading">Industry &amp; Teaching Timeline</h3>
-            <div class="timeline">
+            <div class="timeline" id="exp-timeline">
+              <span class="timeline-track" aria-hidden="true"><span id="timeline-fill" class="timeline-fill"></span></span>
               <div class="timeline-item">
-                <div class="tl-top">
-                  <span class="tl-org">Shenzhen Yanxu Technology</span>
-                  <span class="tl-date">Oct 2025 – Mar 2026</span>
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="tl-body">
+                  <div class="tl-top">
+                    <span class="tl-org">Shenzhen Yanxu Technology</span>
+                    <span class="tl-date">Oct 2025 – Mar 2026</span>
+                  </div>
+                  <div class="tl-role">AI Engineering Intern · Shenzhen, China</div>
+                  <p class="tl-desc">Built a Selenium pipeline automating heterogeneous data extraction, cleaning, and normalization into JSON and tabular data; re-implemented a deep model's forward pass and ran hyperparameter grid search for production deployment.</p>
                 </div>
-                <div class="tl-role">AI Engineering Intern · Shenzhen, China</div>
-                <p class="tl-desc">Built a Selenium pipeline automating heterogeneous data extraction, cleaning, and normalization into JSON and tabular data; re-implemented a deep model's forward pass and ran hyperparameter grid search for production deployment.</p>
               </div>
               <div class="timeline-item">
-                <div class="tl-top">
-                  <span class="tl-org">Chengdu Huizhong Tianzhi Technology</span>
-                  <span class="tl-date">Jul 2025 – Aug 2025</span>
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="tl-body">
+                  <div class="tl-top">
+                    <span class="tl-org">Chengdu Huizhong Tianzhi Technology</span>
+                    <span class="tl-date">Jul 2025 – Aug 2025</span>
+                  </div>
+                  <div class="tl-role">Multimodal Model Evaluation Intern · Chengdu, China</div>
+                  <p class="tl-desc">Developed and applied a structured failure-mode rubric across 1,000+ text-to-image outputs to surface recurring generation defects hidden behind aggregate quality scores.</p>
                 </div>
-                <div class="tl-role">Multimodal Model Evaluation Intern · Chengdu, China</div>
-                <p class="tl-desc">Developed and applied a structured failure-mode rubric across 1,000+ text-to-image outputs to surface recurring generation defects hidden behind aggregate quality scores.</p>
               </div>
               <div class="timeline-item">
-                <div class="tl-top">
-                  <span class="tl-org">New Channel International Education</span>
-                  <span class="tl-date">Apr 2026 – Jun 2026</span>
+                <span class="timeline-dot" aria-hidden="true"></span>
+                <div class="tl-body">
+                  <div class="tl-top">
+                    <span class="tl-org">New Channel International Education</span>
+                    <span class="tl-date">Apr 2026 – Jun 2026</span>
+                  </div>
+                  <div class="tl-role">English Teaching Assistant (IELTS) · Shenzhen, China</div>
+                  <p class="tl-desc">Taught four-skill IELTS coursework, authored practice materials, graded assignments, and led 1-on-1 speaking clinics.</p>
                 </div>
-                <div class="tl-role">English Teaching Assistant (IELTS) · Shenzhen, China</div>
-                <p class="tl-desc">Taught four-skill IELTS coursework, authored practice materials, graded assignments, and led 1-on-1 speaking clinics.</p>
               </div>
             </div>
           </div>
 
-          <div class="panel-card">
+          <div class="panel-card" data-reveal>
             <h3 class="panel-heading">SMBU Academic Record</h3>
             <div style="font-weight: 600; font-size: 15.5px;">Shenzhen MSU-BIT University (SMBU)</div>
             <div style="font-size: 13.5px; color: var(--ink-muted); margin-top: 2px;">B.Eng. in Electronics &amp; Computer Engineering · Sep 2023 – Jun 2027 (Expected)</div>
@@ -634,7 +652,7 @@
         </div>
 
         <div class="archive-grid">
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>IELTS Seat Watchdog</h3>
               <div class="archive-stack">Tampermonkey · Flask · Docker · 28 Offline Tests</div>
@@ -643,7 +661,7 @@
             <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/ielts-seat-watchdog" target="_blank" rel="noopener">GitHub ↗</a></div>
           </article>
 
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>AlgoVerifier</h3>
               <div class="archive-stack">Pyodide (WebAssembly) · Judge0 · React · Web Workers</div>
@@ -652,7 +670,7 @@
             <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/2025-2026Fall-Semester-Programming-Final-Project" target="_blank" rel="noopener">GitHub ↗</a></div>
           </article>
 
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>GNN Benchmark Study (IETP)</h3>
               <div class="archive-stack">GCN · GAT · Advisor: Prof. Chun Li, SMBU</div>
@@ -661,7 +679,7 @@
             <div><span class="muted-pill">Corroborated by Dr. Chun Li</span></div>
           </article>
 
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>Network Valley</h3>
               <div class="archive-stack">PixiJS (WebGL) · Vue 3 · Pinia · Nginx</div>
@@ -670,7 +688,7 @@
             <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/network-valley" target="_blank" rel="noopener">GitHub ↗</a></div>
           </article>
 
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>zyzReading</h3>
               <div class="archive-stack">JavaScript · Collaborative Open Source · 23 Files</div>
@@ -679,7 +697,7 @@
             <div><a class="btn btn-sm" href="https://github.com/swiftiejerry/zyzReading" target="_blank" rel="noopener">GitHub ↗</a></div>
           </article>
 
-          <article class="archive-card">
+          <article class="archive-card" data-reveal>
             <div>
               <h3>SMBU-ECE-GRADE1-material</h3>
               <div class="archive-stack">Open Coursework Archive · Bilingual ECE Resources</div>
@@ -705,6 +723,7 @@
       <div class="lightbox-bar">
         <span id="lightbox-title" class="lightbox-title">Figure Preview</span>
         <div class="lightbox-controls">
+          <span id="lightbox-counter" class="lightbox-counter" style="display:none;"></span>
           <button id="lb-prev" class="btn btn-sm" type="button" style="display:none;">← Prev</button>
           <button id="lb-next" class="btn btn-sm" type="button" style="display:none;">Next →</button>
           <a id="lb-open-raw" class="btn btn-sm" href="#" target="_blank" rel="noopener">Open Full Size ↗</a>
@@ -718,7 +737,13 @@
     </div>
   </div>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span class="toast-icon" aria-hidden="true">✓</span>
+    <span id="toast-msg"></span>
+    <span class="toast-timer-track" aria-hidden="true"><span id="toast-timer-bar" class="toast-timer-bar"></span></span>
+  </div>
 
   <script src="app.js"></script>
 </body>

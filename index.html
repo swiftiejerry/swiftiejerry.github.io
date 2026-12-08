@@ -186,7 +186,7 @@
                 <div class="paper-meta">Counterfactual State Attribution in BabyAI ThreeStageOpenDoors</div>
                 <div class="paper-facts">
                   <div class="fact-line"><strong>Problem:</strong>When a multi-step agent recovers from a mid-episode state miswrite, joint recovery repairs both external symbolic ledgers and internal recurrent states, masking causal credit.</div>
-                  <div class="fact-line"><strong>Key Finding:</strong>Across 7,000 paired episodes per completed controller (1,000 forced-Toggle opportunities each), explicit ledger repair restored +76.6 to +86.9 pp completion, whereas incremental single-step hidden-state restoration gave no replicated gain (-4.8 to -0.3 pp) and sustained post-fault zeroing (T*=0) outperformed joint recovery by +4.0 to +13.6 pp.</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Across 7,000 paired episodes per completed controller (21,000 total; 1,000 forced-Toggle opportunities each), explicit ledger repair restored +76.6 to +86.9 pp completion, whereas incremental single-step hidden-state restoration gave no replicated gain (-4.8 to -0.3 pp) and sustained post-fault zeroing (T*=0) outperformed joint recovery by +4.0 to +13.6 pp.</div>
                   <div class="fact-line"><strong>Verification:</strong>Positive-control color-cue double dissociation (29.2%–40.4% single vs. 98.4%–99.0% joint), 4-door portability (+65.6 to +81.6 pp), 62 repository contract tests, and explicit exclusion of budget-halted C2 (428/1,000) and C0 (0).</div>
                 </div>
                 <div class="metrics-row">
@@ -327,13 +327,13 @@
                 <div class="paper-meta">Four-Stage Diagnostic Audit Across GridWorld, MiniHack &amp; GRU-DRQN</div>
                 <div class="paper-facts">
                   <div class="fact-line"><strong>Problem:</strong>Enabling hierarchical associative memory caused a 35.6 pp open-grid collapse (0.728 → 0.371; Wilcoxon p=0.0078, Holm p=0.031) while aggregate scores on other tasks appeared flat or neutral.</div>
-                  <div class="fact-line"><strong>Key Finding:</strong>Step-level tracing uncovered spatial cancellation hidden behind neutral averages: overrides harmed near goals (-0.309) yet denoised far detours (+0.670). Near-goal gating stood as the sole verified gain among six audited fixes (Holm p=0.047 per architecture).</div>
+                  <div class="fact-line"><strong>Key Finding:</strong>Step-level tracing uncovered spatial cancellation hidden behind neutral averages: overrides caused net counterfactual harm near goals (+0.670 at 1–3 steps) yet helped far from goals (-0.309 at 16+ steps). Among six audited tabular and neural fixes, near-goal gating outperformed matched-exposure uniform and far controls at intermediate gates (Holm p=0.047).</div>
                   <div class="fact-line"><strong>Verification:</strong>Across 72 neural obstacle-maze runs, GRU-DRQN hard gating reduced 80-step success (Δ=-0.135; 20-step H20 stayed null), and closed-loop testing exposed a Manhattan-distance proxy failure triggering 13,462 wall-collision overrides.</div>
                 </div>
                 <div class="metrics-row">
                   <span class="metric-pill">-35.6 pp (p=0.0078)</span>
-                  <span class="metric-pill">Near -0.309 vs Far +0.670</span>
-                  <span class="metric-pill">72 Runs (Holm p=0.047)</span>
+                  <span class="metric-pill">Near +0.670 Harm / Far -0.309</span>
+                  <span class="metric-pill">72 Neural Runs · Holm p=0.047</span>
                   <span class="metric-pill">13,462 Wall Overrides</span>
                 </div>
                 <div class="paper-actions">

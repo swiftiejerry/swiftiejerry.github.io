@@ -1314,9 +1314,9 @@ html[data-lang="zh"] .archive-card p {
 }
 
 .tl-body {
-  opacity: calc(0.28 + 0.72 * var(--q, 1));
-  transform: translateX(calc((1 - var(--q, 1)) * 16px));
-  will-change: transform, opacity;
+  opacity: 1;
+  transform: translateX(calc((1 - var(--q, 1)) * 6px));
+  will-change: transform;
 }
 
 .tl-top {

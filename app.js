@@ -757,7 +757,7 @@
         });
       } else {
         const tlRect = timelineEl.getBoundingClientRect();
-        const triggerLine = window.innerHeight * 0.78;
+        const triggerLine = window.innerHeight * 0.90;
         const atBottom = maxScroll > 0 && scrollY >= maxScroll - 24;
         const tipPx = atBottom ? tlRect.height : (triggerLine - tlRect.top);
         const trackProgress = tlRect.height > 0 ? clamp(tipPx / tlRect.height, 0, 1) : 1;

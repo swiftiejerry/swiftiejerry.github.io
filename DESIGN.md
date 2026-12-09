@@ -33,4 +33,6 @@ Derived from the Claude (Anthropic) editorial design specification in `swiftieje
 - **Metrics, Code & DOIs**: `'JetBrains Mono', ui-monospace, monospace` with micro letter-spacing (`0.04em–0.08em`) on uppercase labels.
 
 ## 4. Motion Specification
-Web interactions are faithfully ported from numbered `motion-prompt` specs (`#056`, `#060`, `#074`, `#079`, `#086`, `#145`, `#151`, `#154`, `#162`, `#256`), preserving their exact durations, cubic easing curves (`--mp-ease-out`, `--mp-ease-io`), MIT attributions, and full `prefers-reduced-motion: reduce` support.
+Web interactions are faithfully ported from numbered `motion-prompt` specs (`#033`, `#044`, `#056`, `#057`, `#060`, `#074`, `#079`, `#086`, `#145`, `#151`, `#154`, `#162`, `#256`), preserving their exact durations, cubic easing curves (`--mp-ease-out`, `--mp-ease-io`), MIT attributions, and full `prefers-reduced-motion: reduce` support.
+
+- **Bilingual Editorial Breath (`EN ↔ 中文`)**: Combines a `#060` sliding terracotta segmented pill (`0.25s easeInOutCubic`), a directional header hairline shimmer, and a viewport-scoped three-phase breath (`#044`/`#033` `165ms` soft optical exhale to `opacity: 0.14` + `blur(2.2px)` → atomic DOM swap with scroll-anchor lock to prevent vertical height jump → `#057` `340ms` staggered `8px` rise back into sharp focus). Chinese mode shifts to CJK editorial serif/sans stacks with relaxed `1.72` prose line-height.

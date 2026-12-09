@@ -1,6 +1,14 @@
-/* Full Bilingual EN / 中文 Engine for swiftiejerry.github.io */
+// Motion Prompt #060 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#060
+// Motion Prompt #033 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#033
+// Motion Prompt #044 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#044
+// Motion Prompt #057 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#057
+/* Full Bilingual EN / 中文 Engine with Warm Editorial Breath Transition for swiftiejerry.github.io */
 (function () {
   "use strict";
+
+  const prefersReducedMotion = Boolean(
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
   const STORAGE_KEY = "dz-lang";
   const EN_HTML_CACHE = new WeakMap();
@@ -67,8 +75,8 @@
 
     "Diandian (Dean) Zuo · Shenzhen, China · ORCID 0009-0008-7240-5791":
       '左典典 (Dean Zuo) · 中国深圳 · <a href="https://orcid.org/0009-0008-7240-5791">ORCID 0009-0008-7240-5791</a>',
-    "Press T to toggle theme · Verified public DOIs & repositories":
-      '按 <kbd style="padding:1px 5px;border:1px solid var(--border);border-radius:3px;">T</kbd> 键切换深浅主题 · 页面所有 DOI 与开源仓库均已核验'
+    "Press T theme · L language · Verified public DOIs & repositories":
+      '按 <kbd style="padding:1px 5px;border:1px solid var(--border);border-radius:3px;">T</kbd> 切换主题 · <kbd style="padding:1px 5px;border:1px solid var(--border);border-radius:3px;">L</kbd> 切换语言 · 页面所有 DOI 与开源仓库均已核验'
   };
 
   // Plain-text exact replacements (matched by normalized textContent)
@@ -221,7 +229,7 @@
     "Led the global agent architecture and cross-module integration for a 3-person Innovative Practice learning platform (Next.js, TypeScript, PostgreSQL, Drizzle, AI SDK), converting natural-language student and teacher requests into verified queries and typed navigation across an app shell and interactive lesson canvas.":
       "担任大四上《创新实践》3 人团队平台（Next.js、TypeScript、PostgreSQL、Drizzle、AI SDK）的全局智能体与跨模块集成负责人，将师生自然语言请求确定性转化为带权限过滤的数据库只读查询及应用外壳、互动课时画布间的类型化导航。",
     "Interactive Architecture Inspector · Click a Stage": "交互式架构检视器 · 点击阶段切换查看",
-    "NDJSON Stream": "NDJSON 流接口",
+    "NDJSON Stream": "NDJSON 流式",
     "26-Route Map": "26 路由地图",
     "Tiered Resolver": "5 层实体解析",
     "DB Guard": "数据库权限门",
@@ -409,8 +417,106 @@
     return map[attr];
   }
 
-  function applyLang(lang) {
+  const BREATH_SELECTOR = [
+    ".brand",
+    ".nav-links",
+    ".hero-grid > div",
+    ".index-card",
+    ".section-header",
+    ".paper-card",
+    ".system-card",
+    ".panel-card",
+    ".archive-card",
+    ".site-footer"
+  ].join(", ");
+
+  let currentLang = initialLang;
+  let breathToken = 0;
+  let exhaleTimer = null;
+  let cleanupTimer = null;
+  let activeBreathEls = [];
+
+  function syncLangIndicator(targetLang, instant) {
+    const group = document.querySelector(".lang-toggle");
+    if (!group) return;
+    const indicator = group.querySelector(".lang-indicator");
+    const activeBtn = group.querySelector(`.lang-btn[data-lang="${targetLang}"]`);
+    group.querySelectorAll(".lang-btn").forEach((btn) => {
+      const active = btn === activeBtn;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+    if (!indicator || !activeBtn) return;
+
+    const x = activeBtn.offsetLeft;
+    const w = activeBtn.offsetWidth;
+    if (w <= 0) return;
+
+    if (instant) {
+      indicator.style.transition = "none";
+    }
+    indicator.style.width = `${w}px`;
+    indicator.style.transform = `translate3d(${x}px, 0, 0)`;
+    indicator.classList.add("ready");
+    group.classList.add("lang-ready");
+
+    if (instant) {
+      void indicator.offsetWidth;
+      indicator.style.transition = "";
+    }
+  }
+
+  function triggerBreathWave(toLang) {
+    const wave = document.getElementById("lang-breath-wave");
+    if (!wave || prefersReducedMotion) return;
+    wave.classList.remove("is-to-zh", "is-to-en");
+    void wave.offsetWidth;
+    wave.classList.add(toLang === "zh" ? "is-to-zh" : "is-to-en");
+  }
+
+  function clearBreathState() {
+    activeBreathEls.forEach((el) => {
+      el.classList.remove("lang-exhale", "lang-inhale-prep", "lang-inhale");
+      el.style.removeProperty("--breath-delay");
+    });
+    activeBreathEls = [];
+  }
+
+  function getVisibleBreathTargets() {
+    const vh = window.innerHeight || document.documentElement.clientHeight || 900;
+    const seen = new Set();
+    const list = [];
+    document.querySelectorAll(BREATH_SELECTOR).forEach((el) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      if (el.classList.contains("hidden")) return;
+      if (el.classList.contains("mp-reveal-init") && !el.classList.contains("mp-revealed")) return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+      if (rect.bottom > -40 && rect.top < vh + 40) {
+        list.push({ el, top: rect.top });
+      }
+    });
+    list.sort((a, b) => a.top - b.top);
+    return list.map((item) => item.el);
+  }
+
+  function pickScrollAnchor(candidates) {
+    if ((window.scrollY || window.pageYOffset || 0) <= 40) return null;
+    for (let i = 0; i < candidates.length; i++) {
+      const el = candidates[i];
+      if (!el.closest("main")) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > 80) {
+        return { el, beforeTop: rect.top };
+      }
+    }
+    return null;
+  }
+
+  function applyLangDOM(lang) {
     const isZh = lang === "zh";
+    currentLang = lang;
     document.documentElement.lang = isZh ? "zh-CN" : "en";
     document.documentElement.setAttribute("data-lang", lang);
     document.title = isZh ? TITLE_ZH : TITLE_EN;
@@ -464,12 +570,8 @@
       backTop.setAttribute("aria-label", isZh ? "返回顶部" : origAria);
     }
 
-    // 5. Update EN | 中文 toggle buttons
-    document.querySelectorAll(".lang-btn").forEach((btn) => {
-      const active = btn.getAttribute("data-lang") === lang;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
+    // 5. Update EN | 中文 toggle buttons + sliding pill
+    syncLangIndicator(lang, false);
 
     try {
       localStorage.setItem(STORAGE_KEY, lang);
@@ -481,23 +583,102 @@
     }
   }
 
+  function switchLanguageWithBreath(lang) {
+    if (lang !== "en" && lang !== "zh") return;
+    if (lang === currentLang && activeBreathEls.length === 0) {
+      syncLangIndicator(lang, false);
+      return;
+    }
+
+    const token = ++breathToken;
+    clearTimeout(exhaleTimer);
+    clearTimeout(cleanupTimer);
+    clearBreathState();
+
+    // Immediate tactile pill glide + hairline breath wave
+    syncLangIndicator(lang, false);
+    triggerBreathWave(lang);
+
+    if (prefersReducedMotion) {
+      applyLangDOM(lang);
+      return;
+    }
+
+    const targets = getVisibleBreathTargets();
+    if (!targets.length) {
+      applyLangDOM(lang);
+      return;
+    }
+
+    // Phase A: Soft optical exhale (165ms, opacity 0.14 + blur 2.2px + -3px lift)
+    activeBreathEls = targets;
+    targets.forEach((el) => el.classList.add("lang-exhale"));
+
+    // Phase B & C: Atomic DOM swap with scroll-anchor lock -> staggered 8px inhale (340ms)
+    exhaleTimer = setTimeout(() => {
+      if (token !== breathToken) return;
+
+      const anchor = pickScrollAnchor(targets);
+      applyLangDOM(lang);
+
+      if (anchor && anchor.el) {
+        const afterTop = anchor.el.getBoundingClientRect().top;
+        const delta = afterTop - anchor.beforeTop;
+        if (Math.abs(delta) > 2) {
+          window.scrollBy({ top: delta, left: 0, behavior: "instant" });
+        }
+      }
+
+      targets.forEach((el) => {
+        el.classList.remove("lang-exhale");
+        el.classList.add("lang-inhale-prep");
+      });
+
+      void document.body.offsetWidth;
+
+      targets.forEach((el, idx) => {
+        el.style.setProperty("--breath-delay", `${Math.min(idx * 26, 130)}ms`);
+        el.classList.remove("lang-inhale-prep");
+        el.classList.add("lang-inhale");
+      });
+
+      cleanupTimer = setTimeout(() => {
+        if (token !== breathToken) return;
+        clearBreathState();
+      }, 500);
+    }, 165);
+  }
+
   function initI18n() {
     document.querySelectorAll(".lang-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        applyLang(btn.getAttribute("data-lang") || "en");
+        switchLanguageWithBreath(btn.getAttribute("data-lang") || "en");
       });
     });
 
-    if (initialLang === "zh") {
-      applyLang("zh");
-    } else {
-      // Populate initial button pressed states cleanly without touching DOM content
-      document.querySelectorAll(".lang-btn").forEach((btn) => {
-        const active = btn.getAttribute("data-lang") === "en";
-        btn.classList.toggle("is-active", active);
-        btn.setAttribute("aria-pressed", active ? "true" : "false");
-      });
+    // Keyboard shortcut: L toggles EN <-> 中文 cleanly
+    document.addEventListener("keydown", (e) => {
+      const target = e.target;
+      const tag = target && target.tagName ? target.tagName.toLowerCase() : "";
+      if (
+        (e.key === "l" || e.key === "L") &&
+        !e.ctrlKey && !e.metaKey && !e.altKey &&
+        tag !== "input" && tag !== "textarea" && tag !== "select" &&
+        !(target && target.isContentEditable)
+      ) {
+        switchLanguageWithBreath(currentLang === "zh" ? "en" : "zh");
+      }
+    });
+
+    window.addEventListener("resize", () => syncLangIndicator(currentLang, true), { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => syncLangIndicator(currentLang, true));
     }
+
+    if (initialLang === "zh") {
+      applyLangDOM("zh");
+    }
+    syncLangIndicator(initialLang, true);
   }
 
   if (document.readyState === "loading") {

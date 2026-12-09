@@ -167,6 +167,39 @@ a:hover {
   will-change: transform;
 }
 
+/* Warm Editorial Header Breath Wave on EN <-> ZH transition */
+.lang-breath-wave {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0%, var(--accent) 42%, var(--accent-hover) 58%, transparent 100%);
+  transform: translate3d(-100%, 0, 0);
+  will-change: transform, opacity;
+}
+
+.lang-breath-wave.is-to-zh {
+  animation: dzBreathWaveLTR 0.56s var(--mp-ease-io) both;
+}
+
+.lang-breath-wave.is-to-en {
+  animation: dzBreathWaveRTL 0.56s var(--mp-ease-io) both;
+}
+
+@keyframes dzBreathWaveLTR {
+  0% { opacity: 0; transform: translate3d(-100%, 0, 0); }
+  22% { opacity: 0.92; }
+  78% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(100%, 0, 0); }
+}
+
+@keyframes dzBreathWaveRTL {
+  0% { opacity: 0; transform: translate3d(100%, 0, 0); }
+  22% { opacity: 0.92; }
+  78% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(-100%, 0, 0); }
+}
+
 .nav-inner {
   display: flex;
   align-items: center;
@@ -320,39 +353,124 @@ a:hover {
   box-shadow: 0 0 0 1px var(--ring-deep);
 }
 
-/* Language Toggle Pill */
+/* Motion Prompt #060 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#060 */
+/* Tactile Sliding Language Switch Pill (0.25s easeInOutCubic) */
 .lang-toggle {
+  position: relative;
   display: inline-flex;
   align-items: center;
   background: var(--surface-muted);
-  border: 1px solid var(--border);
+  box-shadow: 0 0 0 1px var(--ring);
   border-radius: 999px;
   padding: 2px;
   gap: 2px;
 }
 
+.lang-indicator {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: 0;
+  height: calc(100% - 4px);
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 1px 6px rgba(201, 100, 66, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: transform 0.25s var(--mp-ease-io), width 0.25s var(--mp-ease-io), opacity 0.16s ease;
+  will-change: transform, width;
+}
+
+.lang-indicator.ready {
+  opacity: 1;
+}
+
 .lang-btn {
+  position: relative;
+  z-index: 1;
   appearance: none;
   border: none;
   background: transparent;
-  color: var(--text-muted);
-  font-family: inherit;
+  color: var(--ink-muted);
+  font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
   line-height: 1;
   padding: 6px 10px;
   border-radius: 999px;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: color 0.22s var(--mp-ease-io), transform 0.14s var(--mp-ease-out);
 }
 
 .lang-btn:hover {
-  color: var(--text);
+  color: var(--ink);
+}
+
+.lang-btn:active {
+  transform: scale(0.95);
 }
 
 .lang-btn.is-active {
-  background: var(--accent);
   color: #fff;
+}
+
+/* Fallback highlight before JS indicator initializes */
+.lang-toggle:not(.lang-ready) .lang-btn.is-active {
+  background: var(--accent);
+}
+
+/* Motion Prompt #033 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#033 */
+/* Motion Prompt #044 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#044 */
+/* Motion Prompt #057 · MIT License (c) 2026 Shohei Ohtaki · https://showheyohtaki.github.io/motion-prompt/#057 */
+/* Editorial Language Breath: soft rack-focus exhale (165ms) -> atomic swap -> staggered 8px inhale (340ms) */
+.lang-exhale {
+  opacity: 0.14 !important;
+  filter: blur(2.2px) !important;
+  transform: translate3d(0, -3px, 0) !important;
+  transition: opacity 0.165s cubic-bezier(0.45, 0, 0.55, 1),
+              filter 0.165s cubic-bezier(0.45, 0, 0.55, 1),
+              transform 0.165s cubic-bezier(0.45, 0, 0.55, 1) !important;
+  will-change: opacity, filter, transform;
+}
+
+.lang-inhale-prep {
+  opacity: 0.14 !important;
+  filter: blur(2.2px) !important;
+  transform: translate3d(0, 8px, 0) !important;
+  transition: none !important;
+  will-change: opacity, filter, transform;
+}
+
+.lang-inhale {
+  opacity: 1 !important;
+  filter: blur(0px) !important;
+  transform: translate3d(0, 0, 0) !important;
+  transition: opacity 0.34s var(--mp-ease-out) var(--breath-delay, 0ms),
+              filter 0.34s var(--mp-ease-out) var(--breath-delay, 0ms),
+              transform 0.34s var(--mp-ease-out) var(--breath-delay, 0ms) !important;
+  will-change: opacity, filter, transform;
+}
+
+/* CJK Editorial Typography Breathing Rhythm (Anthropic Warm Editorial × Chinese legibility) */
+html[data-lang="zh"] {
+  --font-serif: 'Newsreader', 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', Georgia, serif;
+  --font-sans: 'Inter', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', system-ui, sans-serif;
+}
+
+html[data-lang="zh"] .hero-title,
+html[data-lang="zh"] .section-title,
+html[data-lang="zh"] .paper-title,
+html[data-lang="zh"] .system-title {
+  line-height: 1.28;
+  letter-spacing: 0.01em;
+}
+
+html[data-lang="zh"] .hero-thesis,
+html[data-lang="zh"] .fact-line,
+html[data-lang="zh"] .tl-desc,
+html[data-lang="zh"] .archive-card p {
+  line-height: 1.72;
 }
 
 /* Hero Section */
@@ -1672,5 +1790,18 @@ body.has-toast .back-to-top.visible {
   .tl-body {
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  .lang-exhale,
+  .lang-inhale-prep,
+  .lang-inhale {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .lang-breath-wave {
+    display: none !important;
   }
 }

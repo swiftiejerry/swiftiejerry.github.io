@@ -55,6 +55,8 @@
 }`
   };
 
+  const isZh = () => document.documentElement.getAttribute("data-lang") === "zh";
+
   const LATTICE_STAGES = [
     {
       title: "1. Streaming Global Assistant & Context Isolation",
@@ -80,6 +82,34 @@
       title: "5. Read-Only Navigation, Confirm Gates & Zero-Skip Oracle",
       file: "scripts/verify.sh",
       desc: "Auto-navigates read-only pages while locking write pages behind explicit user confirmation gates, persisting drawer/canvas state via sessionStorage, and gating releases on 12 Vitest suites with zero skipped tests allowed."
+    }
+  ];
+
+  const LATTICE_STAGES_ZH = [
+    {
+      title: "1. 流式全局助手与上下文会话隔离",
+      file: "src/app/api/agent/stream/route.ts",
+      desc: "输出严格类型化的 NDJSON 流事件（step、tool-call、tool-result、text、done），按 profile + space 隔离会话历史（最多 40 轮），并将历史回放消息标记为非信任上下文进行预算裁剪与注入防护。"
+    },
+    {
+      title: "2. 26 路由强类型导航映射表",
+      file: "src/lib/agent/map.ts",
+      desc: "将自然语言意图确定性映射至全站 26 个应用视图（课程、班级、作业、互动课时画布、Studio 等），采用严格参数 Schema 约束，避免模型直接猜测 URL 路径出错。"
+    },
+    {
+      title: "3. 确定性五层实体解析器",
+      file: "src/lib/agent/entities.ts",
+      desc: "将模型原始输入与数据库真实事实解耦，按「精确匹配 → 归一化 → 同义词扩展 → 结构化班级/加入码 → trigram 相似度」五层解析，成功救回中文简称（单纯 trigram 相似度仅 0.18）。"
+    },
+    {
+      title: "4. PostgreSQL / Drizzle 可见性权限守卫",
+      file: "src/lib/agent/guard.ts",
+      desc: "在只读工具查询底层强制注入教师/学生角色的课程、班级与名单可见性过滤，同时配合按身份隔离的进程内令牌桶限流与请求体大小约束。"
+    },
+    {
+      title: "5. 读写分离跳转、确认门与零跳过验证机制",
+      file: "scripts/verify.sh",
+      desc: "只读视图自动直达，写操作页面保留人工确认弹窗；借助 sessionStorage 跨外壳-画布重挂载保持抽屉状态，并以 3 模式校验脚本及 12 套 145 项 Vitest 零跳过测试作为发布门禁。"
     }
   ];
 
@@ -153,9 +183,15 @@
         : "assets/figures/schedule_sync_light.webp";
     }
     if (scheduleLabel) {
-      scheduleLabel.textContent = isDark
-        ? "Live UI Preview · Dark Theme"
-        : "Live UI Preview · Light Theme";
+      if (isZh()) {
+        scheduleLabel.textContent = isDark
+          ? "实时界面预览 · 深色主题"
+          : "实时界面预览 · 浅色主题";
+      } else {
+        scheduleLabel.textContent = isDark
+          ? "Live UI Preview · Dark Theme"
+          : "Live UI Preview · Light Theme";
+      }
     }
   }
 
@@ -180,7 +216,8 @@
   const emailBtn = document.getElementById("copy-email-btn");
   if (emailBtn) {
     emailBtn.addEventListener("click", () => {
-      copyText(emailBtn.dataset.email || "zdiandiansmbu@163.com", "Copied: zdiandiansmbu@163.com");
+      const email = emailBtn.dataset.email || "zdiandiansmbu@163.com";
+      copyText(email, isZh() ? `已复制邮箱：${email}` : `Copied: ${email}`);
     });
   }
 
@@ -188,7 +225,7 @@
     btn.addEventListener("click", () => {
       const key = btn.dataset.bib;
       if (BIBTEX[key]) {
-        copyText(BIBTEX[key], `Copied BibTeX (${key.toUpperCase()})`);
+        copyText(BIBTEX[key], isZh() ? `已复制 BibTeX（${key.toUpperCase()}）` : `Copied BibTeX (${key.toUpperCase()})`);
       }
     });
   });
@@ -363,7 +400,8 @@
       if (syncGroup) syncGroup(tab);
       else tabs.forEach((t) => t.classList.toggle("active", t === tab));
       if (img && tab.dataset.src) img.src = tab.dataset.src;
-      if (captionEl && tab.dataset.caption) captionEl.textContent = tab.dataset.caption;
+      const cap = isZh() && tab.dataset.captionZh ? tab.dataset.captionZh : tab.dataset.caption;
+      if (captionEl && cap) captionEl.textContent = cap;
     }
 
     tabs.forEach((tab) => {
@@ -373,7 +411,7 @@
     function openPanelLightbox() {
       const items = tabs.map((t) => ({
         src: t.dataset.src,
-        caption: t.dataset.caption,
+        caption: (isZh() && t.dataset.captionZh) ? t.dataset.captionZh : t.dataset.caption,
         title: t.textContent.trim()
       }));
       const activeIdx = Math.max(0, tabs.findIndex((t) => t.classList.contains("active")));
@@ -398,17 +436,38 @@
   const archFile = document.getElementById("arch-file");
   const archDesc = document.getElementById("arch-desc");
 
+  function syncArchInspector() {
+    const activeNode = document.querySelector(".arch-node.active") || archNodes[0];
+    if (!activeNode) return;
+    const idx = Number(activeNode.dataset.stage || 0);
+    const list = isZh() ? LATTICE_STAGES_ZH : LATTICE_STAGES;
+    const data = list[idx];
+    if (!data) return;
+    if (archTitle) archTitle.textContent = data.title;
+    if (archFile) archFile.textContent = data.file;
+    if (archDesc) archDesc.textContent = data.desc;
+  }
+
   archNodes.forEach((node) => {
     node.addEventListener("click", () => {
-      const idx = Number(node.dataset.stage);
-      const data = LATTICE_STAGES[idx];
-      if (!data) return;
       archNodes.forEach((n) => n.classList.toggle("active", n === node));
-      if (archTitle) archTitle.textContent = data.title;
-      if (archFile) archFile.textContent = data.file;
-      if (archDesc) archDesc.textContent = data.desc;
+      syncArchInspector();
     });
   });
+
+  window.__dzSyncDynamicLang = function () {
+    syncThemeUI();
+    syncArchInspector();
+    document.querySelectorAll(".figure-panel").forEach((panel) => {
+      const activeTab = panel.querySelector(".fig-tab.active");
+      const captionEl = panel.querySelector(".figure-caption");
+      if (activeTab && captionEl) {
+        const cap = isZh() && activeTab.dataset.captionZh ? activeTab.dataset.captionZh : activeTab.dataset.caption;
+        if (cap) captionEl.textContent = cap;
+      }
+    });
+    segmentedControllers.forEach((sync) => sync());
+  };
 
   // System screenshots Lightbox bindings
   const latticeFrame = document.getElementById("lattice-preview-frame");
@@ -416,8 +475,10 @@
   function openLatticeLb() {
     openLightbox([{
       src: "assets/figures/lattice_canvas.webp",
-      title: "Lattice — Interactive Lesson Canvas",
-      caption: "Lattice interactive lesson canvas preserving session-persisted drawer state and single-instance rendering across shell-to-canvas transitions."
+      title: isZh() ? "Lattice — 互动课时画布与助手面板" : "Lattice — Interactive Lesson Canvas",
+      caption: isZh()
+        ? "Lattice 互动课时画布：在外壳到画布的页面切换中保留 sessionStorage 会话抽屉状态并保证单实例渲染。"
+        : "Lattice interactive lesson canvas preserving session-persisted drawer state and single-instance rendering across shell-to-canvas transitions."
     }], 0, latticeFrame || latticeZoomBtn);
   }
   if (latticeFrame) latticeFrame.addEventListener("click", openLatticeLb);
@@ -429,13 +490,17 @@
     openLightbox([
       {
         src: "assets/figures/schedule_sync_light.webp",
-        title: "SMBU-Schedule-Sync — Light Theme",
-        caption: "Trilingual (ZH/EN/RU) timetable preview and idempotent .ics calendar export with memory-only CAS authentication."
+        title: isZh() ? "SMBU-Schedule-Sync — 浅色主题界面" : "SMBU-Schedule-Sync — Light Theme",
+        caption: isZh()
+          ? "中/英/俄三语课表预览与幂等 .ics 日历导出，采用严格仅内存处理的校园 CAS 加密鉴权。"
+          : "Trilingual (ZH/EN/RU) timetable preview and idempotent .ics calendar export with memory-only CAS authentication."
       },
       {
         src: "assets/figures/schedule_sync_dark.webp",
-        title: "SMBU-Schedule-Sync — Dark Theme",
-        caption: "Dark-mode timetable interface tested to 300/300 concurrent requests at 106.6 req/s with zero 5xx errors."
+        title: isZh() ? "SMBU-Schedule-Sync — 深色主题界面" : "SMBU-Schedule-Sync — Dark Theme",
+        caption: isZh()
+          ? "深色模式课表界面；在本地模拟上游压测下以 106.6 req/s 吞吐量通过 300/300 并发请求且零 5xx 错误。"
+          : "Dark-mode timetable interface tested to 300/300 concurrent requests at 106.6 req/s with zero 5xx errors."
       }
     ], document.documentElement.getAttribute("data-theme") === "dark" ? 1 : 0, scheduleFrame || scheduleZoomBtn);
   }
@@ -771,5 +836,9 @@
       });
     }, { rootMargin: "-25% 0px -65% 0px" });
     sections.forEach((s) => observer.observe(s));
+  }
+
+  if (isZh() && typeof window.__dzSyncDynamicLang === "function") {
+    window.__dzSyncDynamicLang();
   }
 })();
